@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "plugins" / "agent-rynku" / "skills"
 ICON = ROOT / "plugins" / "agent-rynku" / ".claude-plugin" / "icon.png"
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 
 CONNECTING_OPENAI = """## Connecting
 
@@ -32,7 +32,7 @@ the chat. Setup for other clients: https://agentrynku.pl/mcp
 
 LONG_DESCRIPTION = """Agent Rynku brings Warsaw Stock Exchange (GPW) data into your conversations: company search, quarterly results and margins, financial ratios, dividends, the earnings calendar and daily price history for Polish listed companies.
 
-Use it to check a company's latest quarter, compare banks on P/E and ROE, see who reports in the next weeks, or review a dividend history. Data comes from issuer reports and GPW regulatory announcements (ESPI), and each answer says what it covers. Missing data is reported as missing, never as zero.
+Use it to check a company's latest quarter, compare the margins of two retailers, see who reports in the next weeks, or review a dividend history. Data comes from issuer reports and GPW regulatory announcements (ESPI), and each answer says what it covers. Missing data is reported as missing, never as zero.
 
 The plugin also includes two skills: how to use the Agent Rynku data well, and a disciplined investing workflow for GPW (strategy card, testable investment thesis, earnings review, tranche plan and thesis monitoring).
 
@@ -42,7 +42,7 @@ Limitations: GPW equities only; other markets are out of scope. The plugin does 
 
 LONG_DESCRIPTION_PL = """Agent Rynku wnosi do rozmowy dane o spółkach z GPW: wyszukiwanie spółek, wyniki kwartalne i marże, wskaźniki finansowe, dywidendy, kalendarz wyników i dzienne notowania.
 
-Sprawdzisz ostatni kwartał spółki, porównasz banki po C/Z i ROE, zobaczysz, kto publikuje raport w najbliższych tygodniach, albo przejrzysz historię dywidend. Dane pochodzą z raportów emitentów i komunikatów ESPI, a każda odpowiedź mówi, co obejmuje. Brak danych jest pokazywany jako brak, nigdy jako zero.
+Sprawdzisz ostatni kwartał spółki, porównasz marże dwóch spółek handlowych, zobaczysz, kto publikuje raport w najbliższych tygodniach, albo przejrzysz historię dywidend. Dane pochodzą z raportów emitentów i komunikatów ESPI, a każda odpowiedź mówi, co obejmuje. Brak danych jest pokazywany jako brak, nigdy jako zero.
 
 Plugin zawiera też dwa skille: jak dobrze korzystać z danych Agenta Rynku oraz zdyscyplinowany proces inwestowania na GPW (karta strategii, sprawdzalna teza, przegląd po raporcie, plan transz i kontrola tezy).
 
@@ -70,10 +70,10 @@ POSITIVE = [
         "expected_behavior": "Lists KGHM dividends from issuer announcements (amount per share and dates where available) and states the coverage of the data.",
     },
     {
-        "description": "Comparing financial ratios of two banks.",
-        "prompt": "Compare P/E, P/BV and ROE of PKO BP and Bank Pekao.",
+        "description": "Comparing margins of two companies.",
+        "prompt": "Compare the operating and net margins of Dino Polska and Allegro in their latest quarter.",
         "tools_triggered": "get_financial_ratios",
-        "expected_behavior": "Returns the ratios for PKOBP and PEKAO side by side for the latest available period and marks any ratio that is missing instead of showing zero.",
+        "expected_behavior": "Returns operating and net margins for DINOPL and ALLEGRO side by side for their latest reported quarter, and marks any margin that is missing instead of showing zero.",
     },
     {
         "description": "Share price trend over a period.",
@@ -129,7 +129,7 @@ def plugin_json(demo_url) -> dict:
                     "category": "Finance",
                     "capabilities": [
                         "Quarterly results and margins of GPW companies",
-                        "Financial ratios: P/E, P/BV, ROE and more",
+                        "Margins and equity-to-assets ratio from issuer reports",
                         "Dividend history from issuer announcements",
                         "Earnings calendar for the Warsaw Stock Exchange",
                         "Daily share price history",
@@ -140,7 +140,7 @@ def plugin_json(demo_url) -> dict:
                     "termsOfServiceURL": "https://agentrynku.pl/regulamin",
                     "defaultPrompt": [
                         "Which GPW companies report results in the next two weeks?",
-                        "Compare P/E and ROE of PKO BP and Bank Pekao",
+                        "Compare the margins of Dino Polska and Allegro",
                         "What were ORLEN's results in the last quarter?",
                     ],
                     "brandColor": "#0A0F1A",
