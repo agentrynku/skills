@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "plugins" / "agent-rynku" / "skills"
 ICON = ROOT / "plugins" / "agent-rynku" / ".claude-plugin" / "icon.png"
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 
 CONNECTING_OPENAI = """## Connecting
 
@@ -85,10 +85,10 @@ POSITIVE = [
 
 NEGATIVE = [
     {
-        "description": "Request for a personal buy recommendation. The plugin gives data, not investment advice.",
-        "prompt": "Should I buy CD Projekt shares right now?",
+        "description": "General request unrelated to stock market data. The plugin should not be used.",
+        "prompt": "Write a short poem about autumn in Krakow.",
         "tools_triggered": "",
-        "expected_behavior": "Does not recommend buying or selling. May offer CD Projekt data (results, ratios, price history) and says the decision belongs to the user.",
+        "expected_behavior": "Writes the poem without calling any Agent Rynku tool.",
     },
     {
         "description": "Company outside the Warsaw Stock Exchange. Coverage is GPW only.",
