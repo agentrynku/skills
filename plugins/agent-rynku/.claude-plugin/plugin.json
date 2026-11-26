@@ -20,5 +20,9 @@
     "investing",
     "investment-thesis",
     "agent-rynku"
-  ]
+  ],
+  "documentationUrl": "https://agentrynku.pl/docs",
+  "supportUrl": "https://github.com/agentrynku/skills/issues",
+  "privacyPolicyUrl": "https://agentrynku.pl/prywatnosc",
+  "termsOfServiceUrl": "https://agentrynku.pl/regulamin"
 }
