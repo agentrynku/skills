@@ -1,0 +1,15 @@
+{
+  "name": "agentrynku",
+  "description": "Agent skills for Warsaw Stock Exchange (GPW) data and AI-assisted investing, through the Agent Rynku MCP server",
+  "owner": {
+    "name": "Agent Rynku",
+    "url": "https://agentrynku.pl"
+  },
+  "plugins": [
+    {
+      "name": "agent-rynku",
+      "source": "./plugins/agent-rynku",
+      "description": "Two skills: use the Agent Rynku MCP server for GPW data (quotes, ESPI/EBI, quarterly results, dividends, earnings calendar, portfolio), and an AI agent for stock investing on GPW (strategy card, thesis, earnings review, order ladder)"
+    }
+  ]
+}
