@@ -1,7 +1,7 @@
 {
   "name": "agent-rynku",
   "displayName": "Agent Rynku",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Warsaw Stock Exchange (GPW) skills for AI agents: how to use the Agent Rynku MCP server (https://agentrynku.pl/api/mcp), and a step-by-step AI agent for stock investing on GPW (strategy card, investment thesis, earnings review, order ladder)",
   "author": {
     "name": "Agent Rynku",

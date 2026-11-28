@@ -1,6 +1,6 @@
 ---
 name: gpw-investing-agent
-description: Use when the user wants an AI agent for stock investing to help them invest on the Warsaw Stock Exchange (GPW) - agreeing a strategy before any analysis, running an earnings review of a company after a report, writing a testable investment thesis, preparing a tranche plan or order ladder (drabinka zleceń), or monitoring whether a thesis still holds. Covers the strategy card, analyst vs plan-executor permissions, GPW data through the Agent Rynku MCP server, and a report format the user can check. Not investment advice; the user makes every decision.
+description: Use when the user wants an AI agent for stock investing to help them invest on the Warsaw Stock Exchange (GPW) - agreeing a strategy before any analysis, running an earnings review of a company after a report, writing a testable investment thesis, preparing a tranche plan or order ladder (drabinka zleceń), or monitoring whether a thesis still holds. Covers the strategy card, the analyst role (the user places every order), GPW data through the Agent Rynku MCP server, and a report format the user can check. Not investment advice; the user makes every decision.
 ---
 
 # GPW investing agent: strategy card, earnings review and order ladder
@@ -18,12 +18,13 @@ different problem than the one the user has.
 
 ## Ground rules
 
-- The user decides. You analyse, propose and, only if explicitly allowed,
-  execute a plan the user already approved. This is not investment advice.
+- The user decides. You analyse and propose; the user places every order.
+  This is not investment advice.
 - Never fill a gap in the strategy with a preference you assume the user has.
   Ask, or write `TBD` and offer two or three options.
-- Never raise a budget, move a limit, add a company or change the strategy on
-  your own initiative, including "to catch the move".
+- Never propose a higher budget, new limits, new companies or a changed
+  strategy on your own initiative, including "to catch the move". Changes start
+  with the user and go into the card.
 - Separate facts (with period, unit and source) from your interpretation.
 - Missing data is not zero. "Could not fetch data" is a different result from
   "no change in available data", and both are valid outputs.
@@ -44,7 +45,7 @@ Before looking at a single number, fill a strategy card with the user. Copy
 | Position size | Maximum share of the portfolio, budget including costs, pending buys counted against it. |
 | Risk | Acceptable loss, sector concentration, what to do after a sharp drop. |
 | Thesis invalidation | The event that stops the plan, and the date of the next review. |
-| Permission mode | Analyst or plan executor (Step 2), and what needs confirmation every time. |
+| Agent role | Analyst (Step 2): the agent analyses and proposes, the user decides and places every order. |
 
 Rules for the card:
 
@@ -55,39 +56,32 @@ Rules for the card:
 - The card is the reference for every later answer. When new facts conflict
   with it, say so; do not quietly adapt the card.
 
-## Step 2. Agree the permission mode
+## Step 2. Agree the agent's role: analyst
 
-| Mode | What the agent does | Default |
-|---|---|---|
-| Analyst | Fetches data, analyses, proposes actions consistent with the card. The user places orders at the broker. | Yes |
-| Plan executor | Additionally acts on a separate broker connection within limits written in the card (for example: maintain a buy-only ladder). | Only if the user sets it up and the tools allow it |
+The agent works as an analyst. It fetches data, analyses it and proposes
+actions consistent with the card. The user makes every decision and places
+every order at their broker personally.
 
-- Agreeing a plan is not consent to a trade. Consent for each class of action
-  must be written in the card ("may place buy tranches within these limits",
-  "always ask before cancelling").
+- This skill never places, changes or cancels orders and never connects to a
+  brokerage account. If the user asks the agent to trade, explain that orders
+  are placed by the user at their broker, and offer the analysis or the
+  tranche plan instead.
+- Agreeing a plan is not a decision to trade. Every order is the user's
+  separate decision.
 - The Agent Rynku MCP server provides data only and places no brokerage
   orders. Even a portfolio write scope there edits the app's records, not a
   brokerage account.
-- Brokers differ in what they allow (API, automation, terms), and this changes
-  over time. Tell the user to check the current options and rules with their own
-  broker and with the AI product they use; do not assume either permits trading.
-- If a session is interrupted (2FA, CAPTCHA, expired login, changed screen),
-  stop and notify the user. Before any retry, read the actual order status at
-  the broker: a missing confirmation on screen does not mean the order was
-  rejected.
 - The broker, not the data feed, is the source of the current price and
-  available cash before an order.
+  available cash before the user places an order.
 
 ## Step 3. Connect GPW data (Agent Rynku MCP)
 
-Ask the user to connect the Agent Rynku MCP server instead of pasting numbers
-into the chat. Endpoint: `https://agentrynku.pl/api/mcp` (HTTP transport).
-Setup for each client and API keys:
+This plugin connects the Agent Rynku MCP server. Use its tools instead of
+asking the user to paste numbers into the chat. Public GPW data works without
+an account. Tools marked "Key" below need the user's own Agent Rynku account;
+what that means and how access works is in the `agent-rynku-mcp` skill in this
+plugin (`../agent-rynku-mcp/SKILL.md`). More about the service:
 https://agentrynku.pl/mcp?utm_source=github&utm_medium=skill&utm_campaign=skills&utm_content=gpw-investing-agent
-
-Public GPW data works without an account or key. For arguments, limits and
-client setup details, use the `agent-rynku-mcp` skill in this plugin
-(`../agent-rynku-mcp/SKILL.md`).
 
 | Question in the workflow | Tool | Access |
 |---|---|---|
@@ -112,8 +106,8 @@ Data hygiene, every time:
 - Read the timestamp of every price; quotes may be delayed by about 15 minutes.
   This data is for analysis, not for setting live execution terms.
 - If a tool needs a key or scope the user does not have, say which one and
-  continue with public data. The key belongs in client configuration, never in
-  a prompt, a shared chat or a screenshot. For analysis, read scopes are enough.
+  continue with public data. Never ask for a key or password in the chat. For
+  analysis, read scopes are enough.
 - Coverage is limited to instruments the server can identify unambiguously.
 
 ## Step 4. Write a testable thesis
@@ -163,29 +157,29 @@ recommendation): 40 shares at 48, 40 at 46, 20 at 44. Fully filled at the
 limits: 40 x 48 + 40 x 46 + 20 x 44 = 4,640 PLN, average 46.40 PLN for 100
 shares, before commissions and taxes.
 
-Rules a user may delegate for maintaining a buy-only ladder (all must be in the
-card): spacing from the last filled price, a floor below which no new level is
-added without a thesis review, a total budget including costs, a maximum number
-of active orders, a price ceiling, and a pause after each report until the
-review is done. Report every change. Sells, budget increases and rule changes
-remain the user's decision.
+Put the ladder's rules in the card so later reviews stay consistent: spacing
+from the last filled price, a floor below which no new level is proposed
+without a thesis review, a total budget including costs, a price ceiling, and a
+pause after each report until the review is done. The agent proposes changes
+to the plan; the user decides and places the orders.
 
-Failure modes to report, not to fix by yourself:
+Failure modes to report:
 
-- Price runs up and nothing fills. Report it; do not raise limits.
+- Price runs up and nothing fills. Report it; do not propose raising limits.
+  A change of limits is the user's decision, written into the card.
 - Price keeps falling. A lower price does not confirm the thesis; each tranche
   adds exposure to a business that may be getting worse.
 - Pending buys tie up cash; partial fills change share count, average price and
   remaining budget. Sell quantities must follow actual fills, never pending
   orders.
-- Invalidation fired. Pause the ladder; cancel pending buys only if the card
-  says so, otherwise ask. The existing position is a separate decision.
+- Invalidation fired. Recommend pausing the plan and ask the user what to do
+  with pending orders. The existing position is a separate decision.
 
 ## Step 7. Monitoring and the next review
 
 - Monitoring looks for changes, it does not produce trades. Checks may run on a
-  schedule; changes to the ladder are triggered only by events (a fill, a
-  material price move, a thesis review), never by the passage of time.
+  schedule; proposals to change the plan follow events (a fill, a material
+  price move, a thesis review), never the passage of time.
 - For a report-driven strategy a few checks per session day are enough (for
   example morning, midday, after the close), in the Europe/Warsaw time zone,
   skipping weekends and GPW holidays. Add a dedicated thesis review on report
@@ -203,7 +197,7 @@ Checked:                 [tools and periods]
 Changed since last time: [facts, with period and source]
 Thesis conditions:       [met / not met / not measurable yet, each]
 Invalidation:            [not triggered / TRIGGERED: what and why]
-Ladder status:           [orders, fills, remaining budget, or "analyst mode"]
+Plan status:             [fills reported by the user, remaining budget]
 Needs your decision:     [yes: the exact question / no]
 Next review:             [date and trigger]
 Gaps:                    [missing data, missing scopes, fetch failures]
@@ -218,17 +212,15 @@ Ten skill ustawia agenta AI do pracy z inwestorem na GPW. Kolejność jest stał
 1. **Karta strategii** przed analizą: lista spółek, teza inwestycyjna i
    horyzont, poziomy transakcji, wielkość pozycji, ryzyko, unieważnienie tezy.
    Luki agent oznacza „do ustalenia” i pyta, zamiast zgadywać.
-2. **Zakres uprawnień**: domyślnie analityk; wykonawca planu tylko w granicach
-   zapisanych w karcie. Uzgodnienie planu nie jest zgodą na transakcję, a po
-   przerwaniu sesji najpierw odczytuje się status zlecenia u brokera.
+2. **Rola agenta**: analityk. Agent analizuje i proponuje, a każdą decyzję
+   podejmuje i każde zlecenie u brokera składa sam inwestor.
 3. **Dane GPW** z MCP Agenta Rynku (`https://agentrynku.pl/api/mcp`); dane
    publiczne działają bez klucza.
 4. **Teza sprawdzalna**, przegląd po raporcie i termin kolejnego przeglądu.
-5. **Drabinka zleceń**: kilka zleceń z limitem zamiast jednej ceny, z jawnym
-   rachunkiem i regułami, których agent sam nie zmienia.
+5. **Drabinka zleceń**: plan kilku zleceń z limitem zamiast jednej ceny, z
+   jawnym rachunkiem. Zlecenia składa inwestor.
 
-Możliwości automatyzacji zależą od brokera i aplikacji, więc sprawdź je u
-swojego brokera. Skill ma charakter edukacyjny i nie jest rekomendacją
+Skill ma charakter edukacyjny i nie jest rekomendacją
 inwestycyjną; decyzje należą do inwestora.
 
 ## Further reading

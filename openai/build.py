@@ -6,7 +6,7 @@ Uruchomienie z korzenia repozytorium:
 
 Skille bierze z plugins/agent-rynku/skills (to samo źródło co plugin dla Claude).
 Sekcję "## Connecting" w skillu MCP zastępuje opisem połączenia przez plugin,
-bo w ChatGPT i Codex serwer podłącza sam plugin (OAuth), a nie komenda `claude mcp add`.
+bo w ChatGPT i Codex serwer podłącza sam plugin (OAuth).
 """
 import argparse
 import json
@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "plugins" / "agent-rynku" / "skills"
 ICON = ROOT / "plugins" / "agent-rynku" / ".claude-plugin" / "icon.png"
-VERSION = "1.1.2"
+VERSION = "1.2.0"
 
 CONNECTING_OPENAI = """## Connecting
 

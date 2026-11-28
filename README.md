@@ -12,7 +12,7 @@ MCP server. Works with Claude Code and any agent that reads `SKILL.md` files.
 | Skill | What it does |
 | --- | --- |
 | [`agent-rynku-mcp`](plugins/agent-rynku/skills/agent-rynku-mcp/SKILL.md) | Teaches your agent to use the Agent Rynku MCP server: which tools work without an account, which need the user's API key, limits, how to read the answers and how to handle a limit error. Example flows: today's news about a company, portfolio review after quarterly results, earnings calendar, comparing ratios. |
-| [`gpw-investing-agent`](plugins/agent-rynku/skills/gpw-investing-agent/SKILL.md) | An AI agent for stock investing on GPW, step by step: a strategy card before any analysis, analyst vs plan-executor permissions, a testable investment thesis, an earnings review after a report, an order ladder (tranche plan) and thesis monitoring. Includes a [strategy card template](plugins/agent-rynku/skills/gpw-investing-agent/templates/strategy-card.md). |
+| [`gpw-investing-agent`](plugins/agent-rynku/skills/gpw-investing-agent/SKILL.md) | An AI agent for stock investing on GPW, step by step: a strategy card before any analysis, the analyst role (you place every order yourself), a testable investment thesis, an earnings review after a report, an order ladder (tranche plan) and thesis monitoring. Includes a [strategy card template](plugins/agent-rynku/skills/gpw-investing-agent/templates/strategy-card.md). |
 
 The data is for information. Investment decisions belong to the user. The skills are
 educational and are not investment advice.
@@ -24,14 +24,9 @@ educational and are not investment advice.
 /plugin install agent-rynku@agentrynku
 ```
 
-The skills do not connect the MCP server for you. Add it once:
-
-```bash
-claude mcp add --transport http agentrynku https://agentrynku.pl/api/mcp
-```
-
-Public GPW data works without a key. For portfolio, alerts, theses and other personal
-tools, create a key on your account and add `--header "Authorization: Bearer YOUR_KEY"`.
+The plugin connects the Agent Rynku MCP server (`https://agentrynku.pl/api/mcp`) for
+you. Public GPW data works without an account. For portfolio, alerts, theses and other
+personal tools, sign in with your Agent Rynku account when Claude asks.
 Instructions for Claude, ChatGPT, Cursor and other clients:
 https://agentrynku.pl/mcp?utm_source=github&utm_medium=skill&utm_campaign=skills&utm_content=readme
 
@@ -51,7 +46,7 @@ serwer MCP [Agenta Rynku](https://agentrynku.pl/mcp?utm_source=github&utm_medium
   bez konta, które wymagają klucza, jakie są limity, jak czytać odpowiedzi (brak danych to
   nie zero) i co zrobić, gdy limit się wyczerpie.
 - **`gpw-investing-agent`** to agent AI na giełdzie krok po kroku: karta strategii przed
-  analizą, zakres uprawnień agenta, sprawdzalna teza inwestycyjna, przegląd spółki po
+  analizą, agent jako analityk (zlecenia składasz sam), sprawdzalna teza inwestycyjna, przegląd spółki po
   raporcie, drabinka zleceń i kontrola tezy. Na podstawie wpisu
   [Jak używać agenta AI na giełdzie](https://agentrynku.pl/blog/jak-uzywac-agenta-ai-na-gieldzie?utm_source=github&utm_medium=skill&utm_campaign=skills&utm_content=readme).
 
@@ -62,14 +57,9 @@ Instalacja w Claude Code:
 /plugin install agent-rynku@agentrynku
 ```
 
-Potem dodaj serwer MCP:
-
-```bash
-claude mcp add --transport http agentrynku https://agentrynku.pl/api/mcp
-```
-
-Dane publiczne działają bez klucza. Klucz do portfela, alertów, tez i pozostałych funkcji
-zakładasz na swoim koncie, instrukcja jest na https://agentrynku.pl/mcp. Serwer ma pomagać
+Plugin sam podłącza serwer MCP Agenta Rynku. Dane publiczne działają bez konta, a do
+portfela, alertów i tez logujesz się kontem Agenta Rynku, gdy Claude o to poprosi.
+Instrukcja dla innych klientów: https://agentrynku.pl/mcp. Serwer ma pomagać
 w codziennym inwestowaniu, nie służy do hurtowego pobierania danych. Dane służą
 informacji, a decyzje inwestycyjne należą do użytkownika. Aktualne limity:
 https://agentrynku.pl/cennik.

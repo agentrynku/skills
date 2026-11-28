@@ -10,8 +10,9 @@ description: Use the Agent Rynku MCP server (agentrynku.pl) for Warsaw Stock Exc
 Agent Rynku (https://agentrynku.pl) udostępnia dane o spółkach z GPW przez serwer MCP
 pod adresem `https://agentrynku.pl/api/mcp` (Streamable HTTP). Sześć narzędzi z danymi
 publicznymi działa bez konta i bez klucza. Portfel, obserwowane, alerty, komunikaty ESPI,
-analizy i notowania bieżące wymagają klucza API, który użytkownik zakłada sam na swoim
-koncie (instrukcja: https://agentrynku.pl/mcp). Serwer ma pomagać w codziennym
+analizy i notowania bieżące wymagają konta użytkownika: do odczytu wystarczy logowanie
+kontem Agenta Rynku, a zapis (np. obserwowane, tezy) wymaga klucza API z zakresem
+zapisu, który użytkownik zakłada sam (instrukcja: https://agentrynku.pl/mcp). Serwer ma pomagać w codziennym
 inwestowaniu, nie służy do hurtowego pobierania danych. Dane służą informacji, decyzje
 inwestycyjne należą do użytkownika. Brak danych nie oznacza zera.
 
@@ -28,38 +29,27 @@ inwestycyjne należą do użytkownika. Brak danych nie oznacza zera.
 
 ## Connecting
 
-Public data needs no account and no `Authorization` header.
-
-Claude Code:
-
-```bash
-claude mcp add --transport http agentrynku https://agentrynku.pl/api/mcp
-```
-
-With a user key (personal tools):
-
-```bash
-claude mcp add --transport http agentrynku https://agentrynku.pl/api/mcp \
-  --header "Authorization: Bearer YOUR_KEY"
-```
-
-Clients that read an `mcpServers` config: `{"mcpServers": {"agentrynku": {"type": "http",
-"url": "https://agentrynku.pl/api/mcp"}}}`. Clients that only run local commands can use
-the stdio bridge `npx -y agentrynku-mcp`, with an optional `AGENTRYNKU_API_KEY` variable.
-Setup for Claude, ChatGPT, Cursor and other clients: https://agentrynku.pl/mcp
-(English: https://agentrynku.pl/en/mcp).
+This plugin declares the server (`https://agentrynku.pl/api/mcp`), so the
+tools are available once the plugin is installed. Public data needs no account.
+For personal tools (portfolio, watchlist, alerts, theses) the user signs in with
+their Agent Rynku account when the client asks (OAuth). Never ask the user to
+paste a password or key into the chat. Setup for other clients:
+https://agentrynku.pl/mcp (English: https://agentrynku.pl/en/mcp).
 
 ### The API key
 
+Signing in with the account (OAuth) gives read access (`read:*` scopes). Write
+tools (`write:*` scopes, e.g. `modify_watchlist`, `set_thesis`) need an API key with
+that scope, set up by the user as described at https://agentrynku.pl/mcp.
 The server never issues credentials by itself. Only the human user can create a key:
 they sign in at https://agentrynku.pl, open the key settings linked from
 https://agentrynku.pl/mcp, choose the key's scopes and copy it. Keys start with `sk-syg-`.
 Read scopes (`read:*`) open portfolio, alerts, forecasts, analyses and market drivers;
 write scopes (`write:portfolio`, `write:watchlist`, `write:profile`, `write:alerts`) are
 separate, so a key without them changes nothing on the account. Never ask the user to
-paste a key into chat logs or commit it to a file; tell them to put it in the client's
-config. Without a key, `tools/list` shows only the public tools; with a key it shows the
-tools the key's scopes allow. Called with a key, the six public tools need the
+paste a key into chat logs or commit it to a file. Without sign-in or a key,
+`tools/list` shows only the public tools; with them it shows the tools the granted
+scopes allow. Called with a key, the six public tools need the
 `read:forecast` scope; a key without it does not see them.
 
 ## Public tools (no key)
@@ -105,7 +95,7 @@ access levels is at https://agentrynku.pl/docs/katalog.
 | `query_companion` | `chat:companion` | Ask the Agent Rynku companion in Polish; uses the account's AI message allowance. |
 
 If a call fails with `Forbidden: missing scope`, tell the user which scope the key lacks
-and that they can create a key with it in their account settings.
+and that they can create a key with it as described at https://agentrynku.pl/mcp.
 
 ## Limits and fair use
 

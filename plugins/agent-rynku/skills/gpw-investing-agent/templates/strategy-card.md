@@ -20,27 +20,20 @@ Next review: TBD
 | Sector concentration limit | TBD |
 | Reaction to a sharp drop | TBD |
 | Thesis invalidation (event that stops the plan) | TBD |
-| On invalidation: pause only / also cancel pending buys | TBD |
+| On invalidation: what I do with pending orders | TBD |
 
-## Permission mode
+## Agent role
 
-- [ ] Analyst: the agent analyses and proposes; I place every order myself.
-- [ ] Plan executor: the agent may act on a separate broker connection only
-      within the limits below.
+Analyst: the agent analyses and proposes; I make every decision and place every
+order at my broker myself.
 
-Allowed without asking each time: TBD
-Always needs my confirmation: TBD
-Never allowed: raising the budget, changing these rules, adding companies,
-selling (sell levels, if any, are placed by me).
-
-## Ladder rules (only for plan executor)
+## Ladder rules
 
 | Rule | Value |
 |---|---|
 | Spacing from the last filled price | TBD |
 | Floor (no new levels below without a thesis review) | TBD |
 | Price ceiling (no buys above) | TBD |
-| Max active orders | TBD |
 | Pause after a report until review | yes / no |
 
 Educational template. Not investment advice.
