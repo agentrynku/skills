@@ -5,7 +5,7 @@ description: Skanuje sesję GPW przez Agent Rynku MCP. Użyj, gdy użytkownik sz
 
 # Skaner sesji GPW
 
-Używaj połączonego Agent Rynku MCP. Do odczytu potrzebne są zakresy `read:forecast` (rynek i kursy) oraz `read:alerts` (komunikaty i historia depesz). Przy braku dostępu pokaż wynik dostępnej części i nazwij brakujące dane. Wskaż [podłączenie MCP](https://agentrynku.pl/mcp), jeśli użytkownik potrzebuje dostępu.
+Używaj połączonego Agent Rynku MCP. Do odczytu potrzebne są zakresy `read:forecast` (rynek i kursy) oraz `read:alerts` (komunikaty i historia depesz). Przy braku dostępu pokaż wynik dostępnej części i nazwij brakujące dane. Jeśli użytkownik potrzebuje dostępu, wskaż konektor Agent Rynku.
 
 Zacznij od bieżącej sesji GPW i maksymalnie pięciu spółek, chyba że użytkownik określił inny zakres. Godziny podawaj w strefie Europe/Warsaw. Przy pytaniu o dzisiejszy ruch używaj tylko odczytów z dzisiejszej sesji. Jeśli dostępne są wyłącznie wyniki poprzedniej sesji, powiedz najpierw, że brakuje dzisiejszych danych, i podaj datę ewentualnego odczytu zastępczego.
 

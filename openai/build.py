@@ -5,6 +5,7 @@ Uruchomienie z korzenia repozytorium:
     python3 openai/build.py [--demo-url https://...] [--out katalog]
 
 Skille bierze z plugins/agent-rynku/skills (to samo źródło co plugin dla Claude).
+Metadane interfejsu OpenAI pobiera z openai/skills.
 Sekcję "## Connecting" w skillu MCP zastępuje opisem połączenia przez plugin,
 bo w ChatGPT i Codex serwer podłącza sam plugin (OAuth).
 """
@@ -17,8 +18,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "plugins" / "agent-rynku" / "skills"
+OPENAI_SKILLS = ROOT / "openai" / "skills"
 ICON = ROOT / "plugins" / "agent-rynku" / ".claude-plugin" / "icon.png"
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 
 CONNECTING_OPENAI = """## Connecting
 
@@ -203,6 +205,7 @@ def main() -> None:
     shutil.copy(ICON, stage / "assets" / "logo.png")
     shutil.copy(ICON, stage / "assets" / "icon.png")
     shutil.copytree(SKILLS, stage / "skills")
+    shutil.copytree(OPENAI_SKILLS, stage / "skills", dirs_exist_ok=True)
 
     skill_mcp = stage / "skills" / "agent-rynku-mcp" / "SKILL.md"
     tekst = skill_mcp.read_text()

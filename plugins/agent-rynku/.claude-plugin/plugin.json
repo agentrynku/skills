@@ -1,7 +1,7 @@
 {
   "name": "agent-rynku",
   "displayName": "Agent Rynku",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Warsaw Stock Exchange (GPW) skills for AI agents: Agent Rynku MCP guide, investing workflow, session scanner (beta), and fundamental scanner",
   "author": {
     "name": "Agent Rynku",
