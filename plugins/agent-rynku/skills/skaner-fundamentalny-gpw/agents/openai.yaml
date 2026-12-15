@@ -1,0 +1,12 @@
+interface:
+  display_name: "Skaner fundamentalny GPW"
+  short_description: "Wzrost przychodów, marże i raporty spółek"
+  default_prompt: "Użyj $skaner-fundamentalny-gpw. Znajdź dwie spółki GPW z mocnym wzrostem sprzedaży r/r i sprawdź, czy poprawiła się marża operacyjna. Podaj źródła."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "agentrynku"
+      description: "Raporty spółek, rankingi i prognozy Agenta Rynku"
+      transport: "streamable_http"
+      url: "https://agentrynku.pl/api/mcp"

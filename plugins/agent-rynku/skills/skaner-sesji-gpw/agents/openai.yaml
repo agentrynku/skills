@@ -1,0 +1,12 @@
+interface:
+  display_name: "Skaner sesji GPW"
+  short_description: "Mocne ruchy kursów i świeże komunikaty ESPI"
+  default_prompt: "Użyj $skaner-sesji-gpw. Pokaż mocne wzrosty i spadki z tej sesji oraz sprawdź, czy spółki opublikowały dziś istotne ESPI."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "agentrynku"
+      description: "Notowania GPW i komunikaty emitentów z Agenta Rynku"
+      transport: "streamable_http"
+      url: "https://agentrynku.pl/api/mcp"

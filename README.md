@@ -13,6 +13,8 @@ MCP server. Works with Claude Code and any agent that reads `SKILL.md` files.
 | --- | --- |
 | [`agent-rynku-mcp`](plugins/agent-rynku/skills/agent-rynku-mcp/SKILL.md) | Teaches your agent to use the Agent Rynku MCP server: which tools work without an account, which need the user's API key, limits, how to read the answers and how to handle a limit error. Example flows: today's news about a company, portfolio review after quarterly results, earnings calendar, comparing ratios. |
 | [`gpw-investing-agent`](plugins/agent-rynku/skills/gpw-investing-agent/SKILL.md) | An AI agent for stock investing on GPW, step by step: a strategy card before any analysis, the analyst role (you place every order yourself), a testable investment thesis, an earnings review after a report, an order ladder (tranche plan) and thesis monitoring. Includes a [strategy card template](plugins/agent-rynku/skills/gpw-investing-agent/templates/strategy-card.md). |
+| [`skaner-sesji-gpw`](plugins/agent-rynku/skills/skaner-sesji-gpw/SKILL.md) (beta) | Checks selected price moves and issuer filings. Try “Show strong GPW moves this session and check for relevant ESPI filings.” Sign in to use the scanner. Intraday quotes are delayed by approximately 15 minutes, and results cover selected companies. |
+| [`skaner-fundamentalny-gpw`](plugins/agent-rynku/skills/skaner-fundamentalny-gpw/SKILL.md) | Screens for revenue growth and verifies margins in issuer reports. Try “Find two GPW companies with strong year-on-year revenue growth and check whether their operating margins improved.” Sign in for screening. Some forecasts depend on the plan. |
 
 The data is for information. Investment decisions belong to the user. The skills are
 educational and are not investment advice.
@@ -25,7 +27,7 @@ educational and are not investment advice.
 ```
 
 The plugin connects the Agent Rynku MCP server (`https://agentrynku.pl/api/mcp`) for
-you. Public GPW data works without an account. For portfolio, alerts, theses and other
+you. Public GPW data works without an account. For scanners, portfolio, alerts, theses and other
 personal tools, sign in with your Agent Rynku account when Claude asks.
 Instructions for Claude, ChatGPT, Cursor and other clients:
 https://agentrynku.pl/mcp?utm_source=github&utm_medium=skill&utm_campaign=skills&utm_content=readme
@@ -49,6 +51,12 @@ serwer MCP [Agenta Rynku](https://agentrynku.pl/mcp?utm_source=github&utm_medium
   analizą, agent jako analityk (zlecenia składasz sam), sprawdzalna teza inwestycyjna, przegląd spółki po
   raporcie, drabinka zleceń i kontrola tezy. Na podstawie wpisu
   [Jak używać agenta AI na giełdzie](https://agentrynku.pl/blog/jak-uzywac-agenta-ai-na-gieldzie?utm_source=github&utm_medium=skill&utm_campaign=skills&utm_content=readme).
+- **[`skaner-sesji-gpw`](plugins/agent-rynku/skills/skaner-sesji-gpw/SKILL.md)** (beta).
+  „Pokaż mocne ruchy tej sesji i sprawdź, czy spółki opublikowały istotne ESPI”.
+  Wymaga zalogowania. Notowania są opóźnione o około 15 minut, a wynik obejmuje wybrane spółki.
+- **[`skaner-fundamentalny-gpw`](plugins/agent-rynku/skills/skaner-fundamentalny-gpw/SKILL.md)**.
+  „Znajdź dwie spółki z dużym wzrostem sprzedaży r/r i sprawdź, czy poprawiła się marża operacyjna”.
+  Przesiew wymaga zalogowania. Dostęp do części prognoz zależy od planu.
 
 Instalacja w Claude Code:
 
@@ -58,7 +66,7 @@ Instalacja w Claude Code:
 ```
 
 Plugin sam podłącza serwer MCP Agenta Rynku. Dane publiczne działają bez konta, a do
-portfela, alertów i tez logujesz się kontem Agenta Rynku, gdy Claude o to poprosi.
+skanerów, portfela, alertów i tez logujesz się kontem Agenta Rynku, gdy Claude o to poprosi.
 Instrukcja dla innych klientów: https://agentrynku.pl/mcp. Serwer ma pomagać
 w codziennym inwestowaniu, nie służy do hurtowego pobierania danych. Dane służą
 informacji, a decyzje inwestycyjne należą do użytkownika. Aktualne limity:

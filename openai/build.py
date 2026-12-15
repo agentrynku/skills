@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "plugins" / "agent-rynku" / "skills"
 ICON = ROOT / "plugins" / "agent-rynku" / ".claude-plugin" / "icon.png"
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 
 CONNECTING_OPENAI = """## Connecting
 
@@ -34,9 +34,9 @@ LONG_DESCRIPTION = """Agent Rynku brings Warsaw Stock Exchange (GPW) data into y
 
 Use it to check a company's latest quarter, compare the margins of two retailers, see who reports in the next weeks, or review a dividend history. Data comes from issuer reports and GPW regulatory announcements (ESPI), and each answer says what it covers. Missing data is reported as missing, never as zero.
 
-The plugin also includes two skills: how to use the Agent Rynku data well, and a disciplined investing workflow for GPW (strategy card, testable investment thesis, earnings review, tranche plan and thesis monitoring).
+The plugin includes a guide to using Agent Rynku data, a structured investing workflow, a session scanner (beta) for selected price moves and issuer filings, and a fundamental scanner for revenue growth and margins.
 
-Public GPW data works without an account. Signing in with an Agent Rynku account adds your own portfolio, watchlist, evaluated ESPI/EBI alerts and investment theses.
+Public GPW data works without an account. Sign in to run the scanners or access your portfolio, watchlist, evaluated ESPI/EBI alerts and investment theses. Intraday quotes are delayed by approximately 15 minutes. Some forecasts depend on the plan.
 
 Limitations: GPW equities only; other markets are out of scope. The plugin does not place orders, does not connect to a brokerage account and does not give investment advice. Every decision stays with the user."""
 
@@ -44,9 +44,9 @@ LONG_DESCRIPTION_PL = """Agent Rynku wnosi do rozmowy dane o spółkach z GPW: w
 
 Sprawdzisz ostatni kwartał spółki, porównasz marże dwóch spółek handlowych, zobaczysz, kto publikuje raport w najbliższych tygodniach, albo przejrzysz historię dywidend. Dane pochodzą z raportów emitentów i komunikatów ESPI, a każda odpowiedź mówi, co obejmuje. Brak danych jest pokazywany jako brak, nigdy jako zero.
 
-Plugin zawiera też dwa skille: jak dobrze korzystać z danych Agenta Rynku oraz zdyscyplinowany proces inwestowania na GPW (karta strategii, sprawdzalna teza, przegląd po raporcie, plan transz i kontrola tezy).
+Plugin zawiera przewodnik po danych Agenta Rynku, proces inwestowania na GPW, skaner sesji (beta) z wybranymi ruchami i komunikatami emitentów oraz skaner fundamentalny do sprawdzania wzrostu przychodów i marż.
 
-Dane publiczne działają bez konta. Po zalogowaniu kontem Agenta Rynku dochodzą Twój portfel, lista obserwowanych, ocenione alerty ESPI/EBI i tezy inwestycyjne.
+Dane publiczne działają bez konta. Logowanie daje dostęp do skanerów, portfela, listy obserwowanych, ocenionych alertów ESPI/EBI i tez inwestycyjnych. Notowania śróddzienne są opóźnione o około 15 minut. Dostęp do części prognoz zależy od planu.
 
 Ograniczenia: tylko akcje z GPW. Plugin nie składa zleceń, nie łączy się z rachunkiem maklerskim i nie udziela rekomendacji. Każda decyzja należy do użytkownika."""
 
@@ -150,7 +150,7 @@ def plugin_json(demo_url) -> dict:
                 },
                 "review": review,
                 "publication": {
-                    "release_notes": "First release: GPW data tools and two skills (data usage, investing workflow).",
+                    "release_notes": "Adds the GPW session scanner (beta) and fundamental scanner.",
                     "translations": {
                         "pl-PL": {"subtitle": "Dane o spółkach z GPW", "description": LONG_DESCRIPTION_PL}
                     },

@@ -9,7 +9,7 @@
     {
       "name": "agent-rynku",
       "source": "./plugins/agent-rynku",
-      "description": "Two skills: use the Agent Rynku MCP server for GPW data (quotes, ESPI/EBI, quarterly results, dividends, earnings calendar, portfolio), and an AI agent for stock investing on GPW (strategy card, thesis, earnings review, order ladder)"
+      "description": "Agent Rynku MCP guide, investing workflow, session scanner (beta), and fundamental scanner for Warsaw Stock Exchange companies"
     }
   ]
 }
