@@ -13,7 +13,9 @@ Zacznij od bieżącej sesji GPW i maksymalnie pięciu spółek, chyba że użytk
 
 Pierwsza linia odpowiedzi podaje datę sesji (także brak dzisiejszych danych) i mówi, co przeskanowano: ile spółek z ilu, z której sesji i co pominięto. Przykład: „Skan: 332 z 413 spółek, 44 z nieaktualnym kursem pominięte, anomalie liczone dla 150 o największym obrocie”. Liczby bierz wyłącznie z odpowiedzi narzędzi. Gdy narzędzie ich nie podaje, napisz, że zakres jest nieznany.
 
-Przed pokazaniem czołówek pobierz `get_intraday_quote` dla kandydatów (do 10 w paczce) i sprawdź wolumen. Spółkę z kursem poniżej 1 zł albo z wartością kurs × wolumen poniżej 100 tys. zł oznacz „niepłynna” i pokaż pod listą płynnych, nie usuwając jej po cichu. Tę wartość nazywaj szacunkiem, nie obrotem. Brak wolumenu albo `quote.asOf` z innej sesji niż pokazywana lista to „płynność nieznana”.
+Przed pokazaniem czołówek oceń płynność. Wiersze `rank_gpw_session_moves` mają `volume` i `previousVolume` (liczba akcji). Gdy `volume` jest liczbą, szacuj `price` × `volume`. Gdy jest `null` (np. w trakcie sesji), szacuj `previousClose` × `previousVolume` i napisz, że to płynność z poprzedniej sesji. Dla krótkiej listy w trakcie sesji możesz dodatkowo sprawdzić dzisiejszy wolumen przez `get_intraday_quote`. Gdy wiersz nie ma tych pól (inne narzędzie albo starsza odpowiedź), pobierz `get_intraday_quote` dla kandydatów (do 10 w paczce).
+
+Spółkę z kursem poniżej 1 zł albo z szacunkiem poniżej 100 tys. zł oznacz „niepłynna” i pokaż pod listą płynnych, nie usuwając jej po cichu. Tę wartość nazywaj szacunkiem, nie obrotem. Brak wolumenu, wolumen 0 (może oznaczać brak obrotu albo brak danych u dostawcy) lub `quote.asOf` z innej sesji niż pokazywana lista to „płynność nieznana”. Wolumen nie jest przeliczany o splity, więc nie porównuj obu liczb, gdy między sesjami był split.
 
 ## Od ruchu kursu
 
