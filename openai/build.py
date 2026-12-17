@@ -152,7 +152,7 @@ def plugin_json(demo_url) -> dict:
                 },
                 "review": review,
                 "publication": {
-                    "release_notes": "Adds the GPW session scanner (beta) and fundamental scanner.",
+                    "release_notes": "Adds the GPW session scanner (beta) and fundamental scanner. The session scanner states how much of the market it covered, flags illiquid stocks using session volume and compares sectors with indices only within the same session.",
                     "translations": {
                         "pl-PL": {"subtitle": "Dane o spółkach z GPW", "description": LONG_DESCRIPTION_PL}
                     },
