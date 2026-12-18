@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "plugins" / "agent-rynku" / "skills"
 OPENAI_SKILLS = ROOT / "openai" / "skills"
 ICON = ROOT / "plugins" / "agent-rynku" / ".claude-plugin" / "icon.png"
-VERSION = "1.3.3"
+VERSION = "1.3.4"
 
 CONNECTING_OPENAI = """## Connecting
 
@@ -152,7 +152,7 @@ def plugin_json(demo_url) -> dict:
                 },
                 "review": review,
                 "publication": {
-                    "release_notes": "Adds the GPW session scanner (beta) and fundamental scanner. The session scanner states how much of the market it covered, flags illiquid stocks using session volume and compares sectors with indices only within the same session.",
+                    "release_notes": "Adds the GPW session scanner (beta) and fundamental scanner. The session scanner states how much of the market it covered, flags illiquid stocks using previous-session volume, shows cumulative volume during the session and compares sectors with indices only within the same session.",
                     "translations": {
                         "pl-PL": {"subtitle": "Dane o spółkach z GPW", "description": LONG_DESCRIPTION_PL}
                     },
