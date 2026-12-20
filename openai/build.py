@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "plugins" / "agent-rynku" / "skills"
 OPENAI_SKILLS = ROOT / "openai" / "skills"
 ICON = ROOT / "plugins" / "agent-rynku" / ".claude-plugin" / "icon.png"
-VERSION = "1.4.0"
+VERSION = "1.4.1"
 
 PREPAID_OPENAI = """- If access is unavailable, explain the account entitlement required by the server.
   Accounts with an existing active prepaid balance may have PRO access to MCP data

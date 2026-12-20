@@ -180,6 +180,13 @@ needs: one company, a handful of quarters, or the user's own list. Do not loop o
 - Prefer KPI `values`, with currency, unit, period, scope and source; fields ending in
   `PLN` can contain millions of the reporting currency (EPS is per share). Exclude withheld
   fields and rows marked `dataQuality.blocksComputation: true` from calculations.
+- If amounts or growth rates suggest a scale error (for example a thousandfold jump),
+  verify the issuer's original table, reporting unit, scope and comparative period.
+  Agreement between MCP tools may come from the same source, and an open quality gate
+  does not establish correctness. If the document itself is inconsistent, use an
+  independent matching issuer report or a comparable EPS, profit and share count.
+  Until the discrepancy is resolved, omit affected figures and derived ratios from
+  calculations and explain the unresolved difference and source.
 - When a periodic report replaced issuer estimates, `get_quarterly_kpis` may include
   `preliminaryComparison.fields` with a `preliminary` and `current` value per metric.
   Compare only fields with `comparable: true` and matching unit, currency, scope and

@@ -9,7 +9,7 @@
     {
       "name": "agent-rynku",
       "source": "./plugins/agent-rynku",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "description": "GPW data, watchlist reviews, earnings and company analysis, and dividend, session and fundamental scanners. Optional query_companion forwards the request and account context to OpenAI GPT or Anthropic Claude, which writes a separate AI answer."
     }
   ]
