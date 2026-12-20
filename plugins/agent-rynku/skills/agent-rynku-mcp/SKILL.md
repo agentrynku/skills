@@ -15,7 +15,7 @@ kontem Agenta Rynku, a zapis (np. obserwowane, tezy) wymaga zgody OAuth na odpow
 lub klucza API z tym zakresem (instrukcja: https://agentrynku.pl/mcp). Serwer ma pomagać w codziennym
 inwestowaniu, nie służy do hurtowego pobierania danych. Dane służą informacji, decyzje
 inwestycyjne należą do użytkownika. Brak danych nie oznacza zera. Pula miesięczna
-danych to 100 jednostek MCP w FREE i 10 000 w PRO, a szeroki skan kosztuje 10 jednostek.
+danych to 100 jednostek MCP w FREE i 10 000 w płatnym PRO, a szeroki skan kosztuje 10 jednostek.
 Użytkownik może doładować portfel prepaid w https://agentrynku.pl/usage. Szczegóły
 taryfy, odnowienia i postępowania przy błędach są w sekcji Limits and fair use.
 
@@ -108,7 +108,7 @@ access levels is at https://agentrynku.pl/docs/katalog.
 | `sector_pulse_pl` | `read:forecast` | GPW sector moves for the current or last session. |
 | `get_drivers` | `read:drivers` | Macro drivers: commodities, FX, rates. |
 | `modify_watchlist` | `write:watchlist` | Add or remove watched symbols, set alert thresholds. Confirm with the user first. |
-| `query_companion` | `chat:companion` | Ask the Agent Rynku companion in Polish; uses the account's AI message allowance. |
+| `query_companion` | `chat:companion` | Ask the Agent Rynku companion in Polish; uses one AI message and one unit from the plan's MCP allowance. |
 
 If a call fails because of a missing scope, tell the user which scope is required and
 follow the client's OAuth consent flow if offered, or point to the API key instructions
@@ -122,13 +122,14 @@ quarters, the user's own list. Do not loop over the whole market.
 
 - Public tools have a separate daily call limit: 200 per source address without a key,
   1000 per FREE account and 1500 per paid PRO account, reset at midnight Europe/Warsaw.
-  PRO trial accounts have the FREE daily public limit. `initialize` and `tools/list`
-  are not counted. Five public tools also use this separate allowance when
+  PRO trial accounts have the FREE daily public limit. An active positive prepaid
+  balance raises the public daily limit to 1500 even for FREE and trial accounts.
+  `initialize` and `tools/list` are not counted. Five public tools also use this separate allowance when
   authenticated; authenticated `get_quarterly_kpis` may include portal-sourced data and uses the
   account's MCP units instead.
 - Authenticated data tools use 100 MCP units per month on FREE and 10 000 on PRO.
-  PRO trials have a separate daily data allowance of 300 units. A standard tool costs
-  one unit. `compare_symbols` (2 to 10 symbols), `get_intraday_quote` (up to 10),
+  PRO trials use a daily data allowance of 300 units in place of the monthly MCP allowance.
+  A standard tool costs one unit. `compare_symbols` (2 to 10 symbols), `get_intraday_quote` (up to 10),
   `get_earnings_deepdive` and `get_drivers` (up to 20 each) cost one unit per unique valid
   symbol, up to the tool's limit. `get_earnings_calendar` is a filter of the user's
   companies and costs one unit.
@@ -143,10 +144,11 @@ quarters, the user's own list. Do not loop over the whole market.
   per PLN, minimum 9 PLN (2250 units), 20 PLN buys 5000 units. The balance does not
   expire. An active positive balance grants PRO access to MCP data tools only, within
   the user's existing scopes. On FREE, eligible calls use the prepaid wallet while it
-  is active and positive; on paid PRO, the plan's monthly allowance is used first and
-  prepaid can cover a call refused by the allowance. A single call must fit in one
-  allowance or the wallet. `query_companion` has a separate AI allowance and is outside
-  prepaid. The user manages payments themselves.
+  is active and positive. On PRO, the plan allowance is used first (monthly for paid
+  PRO, daily for the trial); prepaid can cover a call refused by that allowance. A single
+  call must fit in one allowance or the wallet. `query_companion` uses one AI message
+  and one plan MCP unit (both allowances must have room); prepaid cannot cover this call.
+  The user manages payments themselves.
 - History depth for external clients: ESPI announcements 30 days back, news 90 days,
   historical rankings 30 days. Older ranges are trimmed and the response says so.
 - Current limits: https://agentrynku.pl/cennik. The user sees their own usage at

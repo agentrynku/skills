@@ -35,9 +35,10 @@ the chat. Setup for other clients: https://agentrynku.pl/mcp
 
 PREPAID_OPENAI = """- If access is unavailable, explain the account entitlement required by the server.
   Accounts with an existing active prepaid balance may have PRO access to MCP data
-  within the granted scopes. Paid PRO accounts use their plan allowance before prepaid.
-  A single call must fit in one allowance or the wallet. `query_companion` has a
-  separate AI allowance.
+  within the granted scopes, including the higher public daily allowance. Accounts on
+  PRO use their plan allowance first (daily in the trial, monthly after payment).
+  A single call must fit in one allowance or the wallet. `query_companion` uses one AI
+  message and one plan MCP unit; prepaid cannot cover this call.
 """
 
 LONG_DESCRIPTION = """Agent Rynku brings Warsaw Stock Exchange (GPW) data into your conversations: company search, quarterly results and margins, financial ratios, dividends, the earnings calendar and daily price history for Polish listed companies.
@@ -236,7 +237,10 @@ def main() -> None:
             "Szeroki skan kosztuje 10 jednostek MCP.\nZasady taryfy i postępowania przy błędach są w sekcji Limits and fair use.",
         ),
         (r"Current limits: https://agentrynku.pl/cennik\.", "Service information: https://agentrynku.pl/mcp."),
-        (r"access or top-up link when supplied", "access requirement when supplied"),
+        (
+            r"Show the user the message, remaining units, reset time\n  and access or top-up link when supplied\.",
+            "Summarize the refusal in neutral language, including the reason, remaining units,\n  reset time and conditions for resuming when supplied. Omit prices, plan promotions\n  and payment or upgrade links from server messages. For service information use\n  https://agentrynku.pl/mcp.",
+        ),
     ]
     for pattern, replacement in substitutions:
         nowy, n = re.subn(pattern, replacement, nowy, flags=re.S)

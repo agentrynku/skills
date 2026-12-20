@@ -93,10 +93,10 @@ https://agentrynku.pl/mcp?utm_source=github&utm_medium=skill&utm_campaign=skills
 | Dividend resolutions | `get_public_dividends` | No key |
 | What the latest report changed | `get_report_event` | Account (`read:portfolio`) |
 | Recent company news and filings | `get_news_history` | Account |
-| Broader business analysis | `get_company_analysis` | Account, company in portfolio or watchlist; full text on paid plan |
+| Broader business analysis | `get_company_analysis` | Account, company in portfolio or watchlist; full text with PRO data access |
 | Quote with its timestamp | `get_intraday_quote` | Account |
 | Store the thesis and its conditions | `set_thesis` | Account, `write:watchlist` |
-| Read saved theses and their current state | `get_my_theses` | Account; evaluation of conditions on paid plan |
+| Read saved theses and their current state | `get_my_theses` | Account; evaluation of conditions depends on account entitlements |
 | Record "reviewed, thesis unchanged" | `confirm_thesis_review` | Account, `write:watchlist`, only after the user said so |
 
 Data hygiene, every time:

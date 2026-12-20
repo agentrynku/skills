@@ -29,7 +29,7 @@ educational and are not investment advice.
 The plugin connects the Agent Rynku MCP server (`https://agentrynku.pl/api/mcp`) for
 you. Public GPW data works without an account. For scanners, portfolio, alerts, theses and other
 personal tools, sign in with your Agent Rynku account when Claude asks.
-Data tools use monthly MCP units (FREE 100, PRO 10,000); broad scans cost 10 units.
+Data tools use monthly MCP units (FREE 100, paid PRO 10,000); the PRO trial uses a daily allowance. Broad scans cost 10 units.
 Public calls have a separate daily limit. See usage and prepaid data access at
 https://agentrynku.pl/usage.
 Instructions for Claude, ChatGPT, Cursor and other clients:
@@ -74,7 +74,7 @@ Instrukcja dla innych klientów: https://agentrynku.pl/mcp. Serwer ma pomagać
 w codziennym inwestowaniu, nie służy do hurtowego pobierania danych. Dane służą
 informacji, a decyzje inwestycyjne należą do użytkownika. Aktualne limity:
 https://agentrynku.pl/cennik. Pula miesięczna danych to 100 jednostek MCP w FREE i 10 000
-w PRO, szeroki skan kosztuje 10 jednostek. Dane publiczne mają oddzielny limit dzienny.
+w płatnym PRO. Okres próbny PRO ma dzienną pulę jednostek. Szeroki skan kosztuje 10 jednostek. Dane publiczne mają oddzielny limit dzienny.
 Zużycie i doładowania prepaid: https://agentrynku.pl/usage.
 
 ## License
