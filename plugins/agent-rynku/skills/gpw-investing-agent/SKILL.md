@@ -78,7 +78,7 @@ every order at their broker personally.
 
 This plugin connects the Agent Rynku MCP server. Use its tools instead of
 asking the user to paste numbers into the chat. Public GPW data works without
-an account. Tools marked "Key" below need the user's own Agent Rynku account;
+an account. Tools marked "Account" below need the user's own Agent Rynku account;
 what that means and how access works is in the `agent-rynku-mcp` skill in this
 plugin (`../agent-rynku-mcp/SKILL.md`). More about the service:
 https://agentrynku.pl/mcp?utm_source=github&utm_medium=skill&utm_campaign=skills&utm_content=gpw-investing-agent
@@ -91,13 +91,13 @@ https://agentrynku.pl/mcp?utm_source=github&utm_medium=skill&utm_campaign=skills
 | Daily price history for ladder levels and context | `get_public_price_history` | No key |
 | When the next report is due (sets the review date) | `get_public_earnings_calendar` | No key |
 | Dividend resolutions | `get_public_dividends` | No key |
-| What the latest report changed | `get_report_event` | Key (`read:portfolio`) |
-| Recent company news and filings | `get_news_history` | Key |
-| Broader business analysis | `get_company_analysis` | Key, company in portfolio or watchlist; full text on paid plan |
-| Quote with its timestamp | `get_intraday_quote` | Key |
-| Store the thesis and its conditions | `set_thesis` | Key, `write:watchlist` |
-| Read saved theses and their current state | `get_my_theses` | Key; evaluation of conditions on paid plan |
-| Record "reviewed, thesis unchanged" | `confirm_thesis_review` | Key, `write:watchlist`, only after the user said so |
+| What the latest report changed | `get_report_event` | Account (`read:portfolio`) |
+| Recent company news and filings | `get_news_history` | Account |
+| Broader business analysis | `get_company_analysis` | Account, company in portfolio or watchlist; full text on paid plan |
+| Quote with its timestamp | `get_intraday_quote` | Account |
+| Store the thesis and its conditions | `set_thesis` | Account, `write:watchlist` |
+| Read saved theses and their current state | `get_my_theses` | Account; evaluation of conditions on paid plan |
+| Record "reviewed, thesis unchanged" | `confirm_thesis_review` | Account, `write:watchlist`, only after the user said so |
 
 Data hygiene, every time:
 
@@ -105,9 +105,13 @@ Data hygiene, every time:
   standalone vs consolidated, and units.
 - Read the timestamp of every price; quotes may be delayed by about 15 minutes.
   This data is for analysis, not for setting live execution terms.
-- If a tool needs a key or scope the user does not have, say which one and
+- If a tool needs authentication or a scope the user does not have, say which one and
   continue with public data. Never ask for a key or password in the chat. For
   analysis, read scopes are enough.
+- Plan checks within the MCP unit allowance described in `agent-rynku-mcp`.
+  Wide scans cost 10 units and multi-company data tools may cost one per unique
+  symbol. On quota refusal, keep the available results and report the condition
+  for resuming instead of repeating calls.
 - Coverage is limited to instruments the server can identify unambiguously.
 
 ## Step 4. Write a testable thesis
@@ -122,7 +126,7 @@ cost increase". Then list:
 3. What is still unknown and when it will be known (next report date).
 4. The invalidation condition in measurable form.
 
-If the user agrees and has a key, offer to store the sentence and conditions
+If the user agrees and has the required write scope, offer to store the sentence and conditions
 with `set_thesis` so later reviews read the same text. The company must be on
 the user's watchlist, and the sentence is limited to 160 characters.
 
@@ -131,9 +135,13 @@ the user's watchlist, and the sentence is limited to 160 characters.
 Run this after every material report, even when the price is nowhere near a
 ladder level: the agent watches the reasons for the investment, not only price.
 
-1. Fetch the new quarter (`get_quarterly_kpis`, `get_report_event` with a key)
+1. Fetch the new quarter (`get_quarterly_kpis`, `get_report_event` with account access)
    and the same quarter a year earlier.
 2. Compare only like with like and state each comparison with its periods.
+   If `preliminaryComparison.fields` is present, compare issuer estimates with
+   final reported metrics only for pairs marked `comparable: true`, with compatible
+   currency, unit, scope and profit basis. Cite both sources and dates. A missing
+   or non-comparable pair does not establish a difference or its cause.
 3. Check each thesis condition: met, not met, not yet measurable.
 4. Check the invalidation condition from the card. If it fired, say so first
    and pause the plan (Step 6).

@@ -9,6 +9,7 @@
     {
       "name": "agent-rynku",
       "source": "./plugins/agent-rynku",
+      "version": "1.3.5",
       "description": "Agent Rynku MCP guide, investing workflow, session scanner (beta), and fundamental scanner for Warsaw Stock Exchange companies"
     }
   ]

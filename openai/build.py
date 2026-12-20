@@ -20,16 +20,24 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "plugins" / "agent-rynku" / "skills"
 OPENAI_SKILLS = ROOT / "openai" / "skills"
 ICON = ROOT / "plugins" / "agent-rynku" / ".claude-plugin" / "icon.png"
-VERSION = "1.3.4"
+VERSION = "1.3.5"
 
 CONNECTING_OPENAI = """## Connecting
 
 This plugin connects the server for you. Public GPW data works without signing in.
-For personal tools (portfolio, watchlist, alerts, theses) the user signs in with their
-Agent Rynku account when the client asks; never ask them to paste a key or password into
+For tools requiring account access (portfolio, watchlist, alerts, theses, market scans)
+the user signs in with their Agent Rynku account and grants the required scope when
+the client asks; never ask them to paste a key or password into
 the chat. Setup for other clients: https://agentrynku.pl/mcp
 (English: https://agentrynku.pl/en/mcp).
 
+"""
+
+PREPAID_OPENAI = """- If access is unavailable, explain the account entitlement required by the server.
+  Accounts with an existing active prepaid balance may have PRO access to MCP data
+  within the granted scopes. Paid PRO accounts use their plan allowance before prepaid.
+  A single call must fit in one allowance or the wallet. `query_companion` has a
+  separate AI allowance.
 """
 
 LONG_DESCRIPTION = """Agent Rynku brings Warsaw Stock Exchange (GPW) data into your conversations: company search, quarterly results and margins, financial ratios, dividends, the earnings calendar and daily price history for Polish listed companies.
@@ -38,7 +46,7 @@ Use it to check a company's latest quarter, compare the margins of two retailers
 
 The plugin includes a guide to using Agent Rynku data, a structured investing workflow, a session scanner (beta) for selected price moves and issuer filings, and a fundamental scanner for revenue growth and margins.
 
-Public GPW data works without an account. Sign in to run the scanners or access your portfolio, watchlist, evaluated ESPI/EBI alerts and investment theses. Intraday quotes are delayed by approximately 15 minutes. Some forecasts depend on the plan.
+Public GPW data works without an account. Sign in to run the scanners or access your portfolio, watchlist, evaluated ESPI/EBI alerts and investment theses. Intraday quotes are delayed by approximately 15 minutes. Some forecasts depend on the account entitlement. Data calls use MCP units; broad scans cost 10 units.
 
 Limitations: GPW equities only; other markets are out of scope. The plugin does not place orders, does not connect to a brokerage account and does not give investment advice. Every decision stays with the user."""
 
@@ -48,7 +56,7 @@ Sprawdzisz ostatni kwartał spółki, porównasz marże dwóch spółek handlowy
 
 Plugin zawiera przewodnik po danych Agenta Rynku, proces inwestowania na GPW, skaner sesji (beta) z wybranymi ruchami i komunikatami emitentów oraz skaner fundamentalny do sprawdzania wzrostu przychodów i marż.
 
-Dane publiczne działają bez konta. Logowanie daje dostęp do skanerów, portfela, listy obserwowanych, ocenionych alertów ESPI/EBI i tez inwestycyjnych. Notowania śróddzienne są opóźnione o około 15 minut. Dostęp do części prognoz zależy od planu.
+Dane publiczne działają bez konta. Logowanie daje dostęp do skanerów, portfela, listy obserwowanych, ocenionych alertów ESPI/EBI i tez inwestycyjnych. Notowania śróddzienne są opóźnione o około 15 minut. Dostęp do części prognoz zależy od uprawnień konta. Narzędzia danych zużywają jednostki MCP; szeroki skan kosztuje 10 jednostek.
 
 Ograniczenia: tylko akcje z GPW. Plugin nie składa zleceń, nie łączy się z rachunkiem maklerskim i nie udziela rekomendacji. Każda decyzja należy do użytkownika."""
 
@@ -152,7 +160,7 @@ def plugin_json(demo_url) -> dict:
                 },
                 "review": review,
                 "publication": {
-                    "release_notes": "Adds the GPW session scanner (beta) and fundamental scanner. The session scanner states how much of the market it covered, flags illiquid stocks using previous-session volume, shows cumulative volume during the session and compares sectors with indices only within the same session.",
+                    "release_notes": "Updates the MCP guide and both scanners for weighted MCP units, prepaid data access, scope consent, and limit handling. Explains price history versus current quotes, calendar filters, and source-backed comparisons of preliminary and final quarterly results.",
                     "translations": {
                         "pl-PL": {"subtitle": "Dane o spółkach z GPW", "description": LONG_DESCRIPTION_PL}
                     },
@@ -211,6 +219,28 @@ def main() -> None:
     tekst = skill_mcp.read_text()
     nowy, n = re.subn(r"## Connecting\n.*?(?=### The API key)", CONNECTING_OPENAI, tekst, flags=re.S)
     assert n == 1, "nie znaleziono sekcji Connecting w skillu MCP"
+    # Preserve the shared cost model and limit recovery steps; omit plan prices
+    # and purchase instructions from the OpenAI distribution.
+    substitutions = [
+        (
+            r"- Public tools have a separate daily call limit:.*?(?=`initialize`)",
+            "- Public tools have a separate daily call limit, reset at midnight Europe/Warsaw.\n  ",
+        ),
+        (
+            r"- Authenticated data tools use 100 MCP units.*?(?=A standard tool)",
+            "- Authenticated data tools use an account allowance. ",
+        ),
+        (r"- MCP prepaid is available.*?(?=- History depth)", PREPAID_OPENAI),
+        (
+            r"Pula miesięczna\ndanych to .*?w sekcji Limits and fair use\.",
+            "Szeroki skan kosztuje 10 jednostek MCP.\nZasady taryfy i postępowania przy błędach są w sekcji Limits and fair use.",
+        ),
+        (r"Current limits: https://agentrynku.pl/cennik\.", "Service information: https://agentrynku.pl/mcp."),
+        (r"access or top-up link when supplied", "access requirement when supplied"),
+    ]
+    for pattern, replacement in substitutions:
+        nowy, n = re.subn(pattern, replacement, nowy, flags=re.S)
+        assert n == 1, f"nie znaleziono fragmentu taryfy MCP: {pattern}"
     skill_mcp.write_text(nowy)
 
     zip_path = out / f"agent-rynku-openai-{VERSION}.zip"

@@ -11,10 +11,13 @@ Agent Rynku (https://agentrynku.pl) udostępnia dane o spółkach z GPW przez se
 pod adresem `https://agentrynku.pl/api/mcp` (Streamable HTTP). Sześć narzędzi z danymi
 publicznymi działa bez konta i bez klucza. Portfel, obserwowane, alerty, komunikaty ESPI,
 analizy i notowania bieżące wymagają konta użytkownika: do odczytu wystarczy logowanie
-kontem Agenta Rynku, a zapis (np. obserwowane, tezy) wymaga klucza API z zakresem
-zapisu, który użytkownik zakłada sam (instrukcja: https://agentrynku.pl/mcp). Serwer ma pomagać w codziennym
+kontem Agenta Rynku, a zapis (np. obserwowane, tezy) wymaga zgody OAuth na odpowiedni zakres zapisu
+lub klucza API z tym zakresem (instrukcja: https://agentrynku.pl/mcp). Serwer ma pomagać w codziennym
 inwestowaniu, nie służy do hurtowego pobierania danych. Dane służą informacji, decyzje
-inwestycyjne należą do użytkownika. Brak danych nie oznacza zera.
+inwestycyjne należą do użytkownika. Brak danych nie oznacza zera. Pula miesięczna
+danych to 100 jednostek MCP w FREE i 10 000 w PRO, a szeroki skan kosztuje 10 jednostek.
+Użytkownik może doładować portfel prepaid w https://agentrynku.pl/usage. Szczegóły
+taryfy, odnowienia i postępowania przy błędach są w sekcji Limits and fair use.
 
 ## What the server is
 
@@ -22,7 +25,7 @@ inwestycyjne należą do użytkownika. Brak danych nie oznacza zera.
 - Coverage: equities listed on the Warsaw Stock Exchange (GPW) only. Only unambiguously
   identified GPW instruments are returned. Other markets are out of scope.
 - Sources: issuer reports and GPW regulatory announcements (ESPI), plus evaluated Polish
-  financial news for keyed users.
+  financial news for authenticated users.
 - Not investment advice. The server returns data and calculations; it does not place
   orders, does not connect to a brokerage account and does not tell the user what to buy
   or sell. Say so when the user asks for a recommendation, and leave the decision to them.
@@ -38,19 +41,21 @@ https://agentrynku.pl/mcp (English: https://agentrynku.pl/en/mcp).
 
 ### The API key
 
-Signing in with the account (OAuth) gives read access (`read:*` scopes). Write
-tools (`write:*` scopes, e.g. `modify_watchlist`, `set_thesis`) need an API key with
-that scope, set up by the user as described at https://agentrynku.pl/mcp.
-The server never issues credentials by itself. Only the human user can create a key:
+Signing in with the account (OAuth) normally gives read access (`read:*` scopes).
+Write tools (e.g. `modify_watchlist`, `set_thesis`) require the appropriate additional
+`write:*` scope through OAuth consent or an API key. Confirm the specific intended
+account change with the user before invoking a write tool.
+Only the human user can create an API key:
 they sign in at https://agentrynku.pl, open the key settings linked from
 https://agentrynku.pl/mcp, choose the key's scopes and copy it. Keys start with `sk-syg-`.
 Read scopes (`read:*`) open portfolio, alerts, forecasts, analyses and market drivers;
 write scopes (`write:portfolio`, `write:watchlist`, `write:profile`, `write:alerts`) are
 separate, so a key without them changes nothing on the account. Never ask the user to
-paste a key into chat logs or commit it to a file. Without sign-in or a key,
-`tools/list` shows only the public tools; with them it shows the tools the granted
-scopes allow. Called with a key, the six public tools need the
-`read:forecast` scope; a key without it does not see them.
+paste a key into chat logs or commit it to a file. `tools/list` may advertise tools
+that require OAuth, including writes, even before sign-in or scope consent. Only the
+six public tools below may be executed anonymously. Authentication and the required
+scope are checked when the tool executes. Catalogue visibility alone does not grant
+access. With credentials, public tools require `read:forecast`.
 
 ## Public tools (no key)
 
@@ -59,13 +64,21 @@ scopes allow. Called with a key, the six public tools need the
 | `search_gpw_companies` | Active GPW companies by name, ticker, alias or ISIN; canonical symbol, ISIN, public URL. Up to 20 results. |
 | `get_quarterly_kpis` | Quarterly KPIs from issuer reports (revenue, EBITDA, net income, EPS, balance sheet, cash flow), up to 20 quarters, with currency, units, scope and sources. |
 | `get_financial_ratios` | Quarterly EBITDA, operating and net margins plus equity/assets, each with its formula. No price-based multiples. |
-| `get_public_earnings_calendar` | Known scheduled GPW reports over the next 1 to 90 days. |
+| `get_public_earnings_calendar` | Known scheduled GPW reports over the next 1 to 90 days, up to 100 events. Optional `symbols` (1 to 8 tickers). |
 | `get_public_dividends` | Known issuer dividend resolutions (WZA and qualified board decisions, including interim dividends): amount per share, currency, dates, source. |
-| `get_public_price_history` | Stored daily OHLCV, 1 to 3650 calendar days, up to 500 candles (default 250), with price scale and adjustment metadata. No intraday. |
+| `get_public_price_history` | Stored daily OHLCV, 1 to 3650 calendar days, up to 500 candles (default 250), with price scale and adjustment metadata. Daily history only; no pagination. |
 
-Start with `search_gpw_companies`, then pass the canonical symbol to the other tools.
+Resolve uncertain names with `search_gpw_companies`, then use canonical symbols.
+For the public calendar use `daysAhead` and `limit`; add `symbols` only for requested
+companies, in batches of at most 8. Omit `symbols` for the whole market. The public
+price history takes `symbol`, `days` and `limit`; it returns at most the 500 most recent
+stored candles in the requested window. Increasing `days` does not bypass that cap.
+Check actual coverage dates and `truncated` before calculating a return. For a current
+delayed quote use `get_intraday_quote` with account access, for a daily or intraday series with
+account access use `get_price_series`, and for hourly intraday candles use
+`get_intraday_candles`.
 
-## Tools that need the user's key
+## Tools that need account access
 
 A selection of the most useful ones, with the scope each needs. The full catalogue with
 access levels is at https://agentrynku.pl/docs/katalog.
@@ -85,17 +98,21 @@ access levels is at https://agentrynku.pl/docs/katalog.
 | `get_wza_summary` | `read:analysis` | Summary of the latest shareholder meeting (WZA) resolutions. |
 | `get_intraday_quote` | `read:forecast` | Delayed intraday quote for 1 to 10 symbols. |
 | `get_price_series` | `read:forecast` | OHLC candles and realized volatility, daily or intraday. |
+| `get_intraday_candles` | `read:forecast` | Hourly intraday candles where available. |
 | `get_dividends` | `read:forecast` | Dividend history and known upcoming dividends of one company. |
 | `get_forecast` | `read:forecast` | Earnings forecast (revenue, EBITDA, net income, EPS); no price target. |
 | `compare_symbols` | `read:forecast` | Head-to-head metrics table for 2 to 10 symbols. |
+| `rank_gpw_session_moves` | `read:forecast` | Ranking of covered stocks by moves from the previous close. |
+| `rank_revenue_growth` | `read:alerts` | Screening by revenue growth. |
 | `whats_moving_now` | `read:forecast` | One-call picture of what is moving on GPW right now. |
 | `sector_pulse_pl` | `read:forecast` | GPW sector moves for the current or last session. |
 | `get_drivers` | `read:drivers` | Macro drivers: commodities, FX, rates. |
 | `modify_watchlist` | `write:watchlist` | Add or remove watched symbols, set alert thresholds. Confirm with the user first. |
 | `query_companion` | `chat:companion` | Ask the Agent Rynku companion in Polish; uses the account's AI message allowance. |
 
-If a call fails with `Forbidden: missing scope`, tell the user which scope the key lacks
-and that they can create a key with it as described at https://agentrynku.pl/mcp.
+If a call fails because of a missing scope, tell the user which scope is required and
+follow the client's OAuth consent flow if offered, or point to the API key instructions
+at https://agentrynku.pl/mcp.
 
 ## Limits and fair use
 
@@ -103,14 +120,33 @@ The MCP server exists to help your agent with everyday investing, not for bulk
 downloading of data. Ask for what the user's question needs: one company, a handful of
 quarters, the user's own list. Do not loop over the whole market.
 
-- Public data tools have a daily call limit: 200 per source address without a key, 1000
-  per account with a FREE key, 1500 with a PRO key, reset at midnight Europe/Warsaw.
-  `initialize` and `tools/list` are not counted.
-- Other keyed tools use the account's monthly MCP allowance (at the time of writing 100
-  calls per month on FREE and 10 000 on PRO). `get_quarterly_kpis` called with a key
-  returns fuller data and counts against that allowance.
-- Multi-company tools count per company: `compare_symbols` and `get_intraday_quote` up to
-  10 symbols, `get_earnings_deepdive` and `get_drivers` up to 20.
+- Public tools have a separate daily call limit: 200 per source address without a key,
+  1000 per FREE account and 1500 per paid PRO account, reset at midnight Europe/Warsaw.
+  PRO trial accounts have the FREE daily public limit. `initialize` and `tools/list`
+  are not counted. Five public tools also use this separate allowance when
+  authenticated; authenticated `get_quarterly_kpis` may include portal-sourced data and uses the
+  account's MCP units instead.
+- Authenticated data tools use 100 MCP units per month on FREE and 10 000 on PRO.
+  PRO trials have a separate daily data allowance of 300 units. A standard tool costs
+  one unit. `compare_symbols` (2 to 10 symbols), `get_intraday_quote` (up to 10),
+  `get_earnings_deepdive` and `get_drivers` (up to 20 each) cost one unit per unique valid
+  symbol, up to the tool's limit. `get_earnings_calendar` is a filter of the user's
+  companies and costs one unit.
+- Wide scans cost 10 units: `rank_gpw_session_moves`, `get_stock_rankings`,
+  `screen_stocks`, `rank_revenue_growth`, `whats_moving_now`. `sector_pulse_pl` costs
+  10 except when restricted to `portfolio`, `watchlist` or `both`; `get_market_anomalies`
+  costs 10 with `symbolsScope: "all_covered"`; `find_dip_candidates` and
+  `find_overheat_candidates` cost 10 with `scope: "universe"`. Their narrower scopes
+  cost one unit. Make one suitable scan and verify a shortlist; avoid overlapping scans
+  and repeated queries for the same data within a task.
+- MCP prepaid is available through https://agentrynku.pl/usage when enabled: 250 units
+  per PLN, minimum 9 PLN (2250 units), 20 PLN buys 5000 units. The balance does not
+  expire. An active positive balance grants PRO access to MCP data tools only, within
+  the user's existing scopes. On FREE, eligible calls use the prepaid wallet while it
+  is active and positive; on paid PRO, the plan's monthly allowance is used first and
+  prepaid can cover a call refused by the allowance. A single call must fit in one
+  allowance or the wallet. `query_companion` has a separate AI allowance and is outside
+  prepaid. The user manages payments themselves.
 - History depth for external clients: ESPI announcements 30 days back, news 90 days,
   historical rankings 30 days. Older ranges are trimmed and the response says so.
 - Current limits: https://agentrynku.pl/cennik. The user sees their own usage at
@@ -118,11 +154,19 @@ quarters, the user's own list. Do not loop over the whole market.
 
 ### When a limit is hit
 
-- HTTP 429: too many requests in a short time. Wait for the `Retry-After` header, then
-  retry once.
-- JSON-RPC error `-32000`: a daily or monthly limit is used up. Show the user the error
-  message as it is (it says what ran out, when it resets and what to do next). Do not
-  retry in a loop and do not switch to scraping another site to get around it.
+- Check the tool's actual input schema and use the smallest necessary valid request.
+  On invalid arguments, correct the specific issue before retrying; do not cycle through
+  guesses or repeat unchanged calls.
+- For a transient HTTP 429 rate limit, wait for `Retry-After` if provided before retrying
+  once. A quota or wallet refusal can also include a rate-limit response; read its message
+  and fields before retrying.
+- A limit or wallet refusal (for example JSON-RPC `-32000`) may include `retryable: false`,
+  `resetAt`, `resumeUrl` and `maxSymbols` in its data. Stop unchanged requests until
+  the stated reset, user action or wallet review is resolved. If `maxSymbols` is present,
+  a smaller valid request up to that size can be made when it still serves the task;
+  report the reduced coverage. Show the user the message, remaining units, reset time
+  and access or top-up link when supplied. If public data is still available, use it for
+  the part of the task it covers. Do not retry repeatedly or circumvent the limit.
 
 ## Reading the answers
 
@@ -131,6 +175,15 @@ quarters, the user's own list. Do not loop over the whole market.
   missing.
 - Calendar and dividend coverage is incomplete: an empty calendar does not prove that no
   report is coming. An approved dividend is not proof that it was paid.
+- Prefer KPI `values`, with currency, unit, period, scope and source; fields ending in
+  `PLN` can contain millions of the reporting currency (EPS is per share). Exclude withheld
+  fields and rows marked `dataQuality.blocksComputation: true` from calculations.
+- When a periodic report replaced issuer estimates, `get_quarterly_kpis` may include
+  `preliminaryComparison.fields` with a `preliminary` and `current` value per metric.
+  Compare only fields with `comparable: true` and matching unit, currency, scope and
+  profit basis; cite both source URLs and dates. If comparability is false or the pair
+  is absent, mark it as unverified. An issuer estimate differs from a model forecast or
+  analyst consensus. Differences alone establish neither the cause nor the market reaction.
 - `netIncomePLN` is profit attributable to owners of the parent; group total is a
   separate field. Keep units and currency as returned; do not convert silently.
 - Responses carry sources, dates (for example `asOf`) and flags such as `truncated`,
@@ -145,9 +198,9 @@ quarters, the user's own list. Do not loop over the whole market.
 ## Example flows
 
 **1. "What happened today with company X?"**
-`search_gpw_companies` for the symbol. With a key: `get_news_history` for that symbol, or
+`search_gpw_companies` for the symbol. With account access: `get_news_history` for that symbol, or
 `get_espi_stream` with `period: dzis` and the company name in `q`, then
-`get_intraday_quote`. Without a key: say that
+`get_intraday_quote`. Without account access: say that
 announcements and quotes need an account, and offer `get_public_price_history` for the
 last sessions. Summarize with times and links to sources.
 
@@ -158,13 +211,14 @@ that did. Show revenue and profit changes y/y and q/q with the report as the sou
 list companies still waiting to report.
 
 **3. Earnings calendar for the week**
-`get_public_earnings_calendar` with `daysAhead: 7` (public). With a key,
+`get_public_earnings_calendar` with `daysAhead: 7` (public), and `symbols` for a
+short named list. With account access,
 `get_earnings_calendar` narrows it to the user's portfolio and watchlist. Remind the user
 that dates can move and coverage is incomplete.
 
 **4. Compare two companies' ratios**
 `search_gpw_companies` for both, then `get_financial_ratios` and `get_quarterly_kpis` for
-the same number of quarters each. With a key, `compare_symbols` gives one table. Compare
+the same number of quarters each. With account access, `compare_symbols` gives one table. Compare
 like with like (same quarters, same basis) and state where data is missing.
 
 **5. Dividend check**
@@ -172,9 +226,9 @@ like with like (same quarters, same basis) and state where data is missing.
 comes back, say there is no known resolution in the data, not that there is no dividend.
 
 **6. "Why is the market moving?"**
-With a key: `whats_moving_now`, then `sector_pulse_pl` for sector detail and
-`get_drivers` for commodities and FX. Report the data and its timestamp; leave the
-conclusion to the user.
+With account access: use `rank_gpw_session_moves` for covered price movers or
+`sector_pulse_pl` for sector moves. Use `get_drivers` for commodities and FX if relevant.
+Report the data, timestamp and coverage; treat possible causes as hypotheses.
 
 ## More
 

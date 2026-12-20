@@ -7,6 +7,8 @@ description: Skanuje sesję GPW przez Agent Rynku MCP. Użyj, gdy użytkownik sz
 
 Używaj połączonego Agent Rynku MCP. Do odczytu potrzebne są zakresy `read:forecast` (rynek i kursy) `read:alerts` (komunikaty i historia depesz) oraz `read:drivers` (czynniki makro). Przy braku dostępu pokaż wynik dostępnej części i nazwij brakujące dane. Jeśli użytkownik potrzebuje dostępu, wskaż konektor Agent Rynku.
 
+Szeroki skan (`rank_gpw_session_moves`, rynkowe `sector_pulse_pl`, `whats_moving_now` lub rynkowy `get_market_anomalies`) kosztuje 10 jednostek MCP. Wybierz narzędzie do pytania; pobieraj szczegóły tylko krótkiej listy. Paczka `get_intraday_quote` kosztuje jednostkę za każdy unikalny poprawny symbol. Przy odmowie nie ponawiaj tego samego żądania; stosuj warunek wznowienia i ewentualne `maxSymbols` z błędu zgodnie z `agent-rynku-mcp`.
+
 Zacznij od bieżącej sesji GPW i maksymalnie pięciu spółek, chyba że użytkownik określił inny zakres. Godziny podawaj w strefie Europe/Warsaw. Przy pytaniu o dzisiejszy ruch używaj tylko odczytów z dzisiejszej sesji. Jeśli dostępne są wyłącznie wyniki poprzedniej sesji, powiedz najpierw, że brakuje dzisiejszych danych, i podaj datę ewentualnego odczytu zastępczego.
 
 ## Płynność i zakres
