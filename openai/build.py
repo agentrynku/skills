@@ -142,9 +142,9 @@ def plugin_json(demo_url) -> dict:
                     "privacyPolicyURL": "https://agentrynku.pl/prywatnosc",
                     "termsOfServiceURL": "https://agentrynku.pl/regulamin",
                     "defaultPrompt": [
-                        "Which GPW companies report results in the next two weeks?",
-                        "Compare the margins of Dino Polska and Allegro",
-                        "What were ORLEN's results in the last quarter?",
+                        "Analyse XTB's latest earnings and financial condition without signing in.",
+                        "Using my Agent Rynku account, find three GPW dividend candidates and verify their dividend history.",
+                        "Review my Agent Rynku watchlist and flag important company news from the past week.",
                     ],
                     "brandColor": "#0A0F1A",
                     "brandColorDark": "#E8ECF2",
@@ -153,7 +153,7 @@ def plugin_json(demo_url) -> dict:
                 },
                 "review": review,
                 "publication": {
-                    "release_notes": "Adds four skills for watchlist reviews, analysis of published earnings, company analysis and dividend screening. The four previous skills and the optional companion provider disclosure remain in the plugin.",
+                    "release_notes": "Adds four skills for watchlist reviews, analysis of published earnings, company analysis and dividend screening. Strengthens verification of suspect financial reporting scales and valuation inputs. Updates anomaly scanning to use current MCP parameters. The optional companion provider disclosure is retained.",
                     "translations": {
                         "pl-PL": {"subtitle": "Dane o spółkach z GPW", "description": LONG_DESCRIPTION_PL}
                     },
