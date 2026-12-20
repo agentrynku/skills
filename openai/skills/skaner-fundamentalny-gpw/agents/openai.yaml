@@ -1,7 +1,7 @@
 interface:
   display_name: "Skaner fundamentalny GPW"
-  short_description: "Wzrost przychodów, marże i raporty spółek"
-  default_prompt: "Użyj $skaner-fundamentalny-gpw. Znajdź dwie spółki GPW z mocnym wzrostem sprzedaży r/r i sprawdź, czy poprawiła się marża operacyjna. Podaj źródła."
+  short_description: "Przychody, EBITDA, kapitalizacja i marże"
+  default_prompt: "Użyj $skaner-fundamentalny-gpw. Znajdź spółki GPW z przychodami +15% i EBITDA +20% r/r, kapitalizacja do 500 mln zł."
 
 dependencies:
   tools:

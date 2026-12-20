@@ -1,0 +1,11 @@
+interface:
+  display_name: "Skaner dywidendowy GPW"
+  short_description: "Historia dywidend, terminy i pokrycie zyskiem"
+  default_prompt: "Użyj $skaner-dywidendowy-gpw. Znajdź trzy spółki GPW do analizy dywidendowej i zweryfikuj historię ich dywidend, następne znane terminy oraz pokrycie zyskiem, jeśli dane pozwalają. Podaj źródła."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "agentrynku"
+      description: "Rankingi, uchwały dywidendowe i raporty spółek GPW"
+      transport: "streamable_http"
+      url: "https://agentrynku.pl/api/mcp"

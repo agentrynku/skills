@@ -1,9 +1,9 @@
 ---
 name: gpw-investing-agent
-description: Use when the user wants an AI agent for stock investing to help them invest on the Warsaw Stock Exchange (GPW) - agreeing a strategy before any analysis, running an earnings review of a company after a report, writing a testable investment thesis, preparing a tranche plan or order ladder (drabinka zleceń), or monitoring whether a thesis still holds. Covers the strategy card, the analyst role (the user places every order), GPW data through the Agent Rynku MCP server, and a report format the user can check. Not investment advice; the user makes every decision.
+description: Use when a Warsaw Stock Exchange (GPW) investor wants to agree or manage an investing strategy, formulate or monitor a testable investment thesis, review that thesis against a report, or plan tranches or an order ladder (drabinka zleceń) under agreed limits through Agent Rynku MCP. The user makes each decision and places every order.
 ---
 
-# GPW investing agent: strategy card, earnings review and order ladder
+# GPW investing agent: strategy card, thesis review and order ladder
 
 This skill turns an AI agent for stock investing into a disciplined assistant
 for the Warsaw Stock Exchange (GPW). The agent does not pick "good stocks". It
@@ -11,10 +11,12 @@ works inside rules the user wrote down: which companies, why, how much money,
 at which prices, and what would make the plan stop. Then it gathers data,
 compares it with the investment thesis and reports what changed.
 
-Follow the steps in order. Do not skip Step 1 because the user is in a hurry:
-a vague request ("find me a good company") leaves the market, the definition of
-quality, the horizon and the risk to the model, and the answer then solves a
-different problem than the one the user has.
+For a strategy or trade-plan workflow, follow the steps in order and agree the
+card before analysing a proposed plan. For a standalone review of published earnings,
+use `analiza-wynikow-gpw`; for a standalone profile of a named company use
+`analiza-spolki-gpw`. Market screening belongs to `skaner-fundamentalny-gpw`.
+A strategy card is required for work on the investing strategy, its thesis or
+its trade plan.
 
 ## Ground rules
 
@@ -32,9 +34,9 @@ different problem than the one the user has.
   beats the market.
 - Scope is GPW only.
 
-## Step 1. Strategy card before any analysis
+## Step 1. Strategy card before analysis of the plan
 
-Before looking at a single number, fill a strategy card with the user. Copy
+Before analysing the strategy or trade plan, fill a strategy card with the user. Copy
 `templates/strategy-card.md` into the conversation or the user's notes.
 
 | Field | What must be agreed |
@@ -52,7 +54,7 @@ Rules for the card:
 - Every empty field stays `TBD` until the user fills it. Do not draft trade
   levels while the thesis or the budget is `TBD`.
 - Restate the card back to the user in one block and get an explicit "yes"
-  before fetching any company data.
+  before fetching company data for this strategy or trade plan.
 - The card is the reference for every later answer. When new facts conflict
   with it, say so; do not quietly adapt the card.
 
@@ -128,10 +130,10 @@ If the user agrees and has the required write scope, offer to store the sentence
 with `set_thesis` so later reviews read the same text. The company must be on
 the user's watchlist, and the sentence is limited to 160 characters.
 
-## Step 5. Earnings review after a report
+## Step 5. Thesis review after a report
 
-Run this after every material report, even when the price is nowhere near a
-ladder level: the agent watches the reasons for the investment, not only price.
+For the agreed strategy, run the thesis review after every material report,
+even when the price is nowhere near a ladder level.
 
 1. Fetch the new quarter (`get_quarterly_kpis`, `get_report_event` with account access)
    and the same quarter a year earlier.
@@ -215,7 +217,7 @@ Failure modes to report:
 
 Ten skill ustawia agenta AI do pracy z inwestorem na GPW. Kolejność jest stała:
 
-1. **Karta strategii** przed analizą: lista spółek, teza inwestycyjna i
+1. **Karta strategii** przed analizą planu inwestowania: lista spółek, teza inwestycyjna i
    horyzont, poziomy transakcji, wielkość pozycji, ryzyko, unieważnienie tezy.
    Luki agent oznacza „do ustalenia” i pyta, zamiast zgadywać.
 2. **Rola agenta**: analityk. Agent analizuje i proponuje, a każdą decyzję

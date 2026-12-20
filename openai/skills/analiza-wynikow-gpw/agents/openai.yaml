@@ -1,0 +1,12 @@
+interface:
+  display_name: "Analiza wyników GPW"
+  short_description: "Raport, zmiana wyników i oczekiwania"
+  default_prompt: "Użyj $analiza-wynikow-gpw. Przeanalizuj najnowsze opublikowane wyniki XTB. Co się poprawiło, co pogorszyło i jak wypadły wobec wcześniejszych oczekiwań? Podaj źródła."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "agentrynku"
+      description: "Raporty i wyniki spółek GPW z Agenta Rynku"
+      transport: "streamable_http"
+      url: "https://agentrynku.pl/api/mcp"

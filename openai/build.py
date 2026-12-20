@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "plugins" / "agent-rynku" / "skills"
 OPENAI_SKILLS = ROOT / "openai" / "skills"
 ICON = ROOT / "plugins" / "agent-rynku" / ".claude-plugin" / "icon.png"
-VERSION = "1.3.7"
+VERSION = "1.4.0"
 
 PREPAID_OPENAI = """- If access is unavailable, explain the account entitlement required by the server.
   Accounts with an existing active prepaid balance may have PRO access to MCP data
@@ -33,7 +33,7 @@ LONG_DESCRIPTION = """Agent Rynku brings Warsaw Stock Exchange (GPW) data into y
 
 Use it to check a company's latest quarter, compare the margins of two retailers, see who reports in the next weeks, or review a dividend history. Data comes from issuer reports and GPW regulatory announcements (ESPI), and each answer says what it covers. Missing data is reported as missing, never as zero.
 
-The plugin includes a guide to using Agent Rynku data, a structured investing workflow, a session scanner (beta) for selected price moves and issuer filings, and a fundamental scanner for revenue growth and margins.
+The plugin includes a data guide, a structured investing workflow, a session scanner (beta) and a fundamental scanner. Four additional skills cover watchlist reviews, published earnings analysis, a profile of a named company and dividend screening with verification of available issuer data.
 
 Public GPW data works without an account. Sign in to run the scanners or access your portfolio, watchlist, evaluated ESPI/EBI alerts and investment theses. Intraday quotes are delayed by approximately 15 minutes. Some forecasts depend on the account entitlement.
 
@@ -45,7 +45,7 @@ LONG_DESCRIPTION_PL = """Agent Rynku wnosi do rozmowy dane o spółkach z GPW: w
 
 Sprawdzisz ostatni kwartał spółki, porównasz marże dwóch spółek handlowych, zobaczysz, kto publikuje raport w najbliższych tygodniach, albo przejrzysz historię dywidend. Dane pochodzą z raportów emitentów i komunikatów ESPI, a każda odpowiedź mówi, co obejmuje. Brak danych jest pokazywany jako brak, nigdy jako zero.
 
-Plugin zawiera przewodnik po danych Agenta Rynku, proces inwestowania na GPW, skaner sesji (beta) z wybranymi ruchami i komunikatami emitentów oraz skaner fundamentalny do sprawdzania wzrostu przychodów i marż.
+Plugin zawiera przewodnik po danych, proces inwestowania na GPW, skaner sesji (beta) i skaner fundamentalny. Cztery dodatkowe skille obejmują przegląd watchlisty, analizę opublikowanych wyników, profil wskazanej spółki oraz przesiew dywidendowy z weryfikacją dostępnych danych emitentów.
 
 Dane publiczne działają bez konta. Logowanie daje dostęp do skanerów, portfela, listy obserwowanych, ocenionych alertów ESPI/EBI i tez inwestycyjnych. Notowania śróddzienne są opóźnione o około 15 minut. Dostęp do części prognoz zależy od uprawnień konta.
 
@@ -55,34 +55,34 @@ Ograniczenia: tylko akcje z GPW. Plugin nie składa zleceń, nie łączy się z 
 
 POSITIVE = [
     {
-        "description": "Latest quarterly results of a GPW company found by name.",
-        "prompt": "What were ORLEN's results in the last two quarters? Revenue, net profit and margins.",
-        "tools_triggered": "search_gpw_companies, get_quarterly_kpis",
-        "expected_behavior": "Finds ORLEN SA (symbol PKNORLEN) and reports revenue, net profit and margins for the two most recent reported quarters, naming the quarters and noting any metric the reports do not cover.",
+        "description": "Analysis of a published GPW earnings report.",
+        "prompt": "Review XTB's latest published earnings. What improved or deteriorated year on year, and how did the results compare with earlier estimates?",
+        "tools_triggered": "get_quarterly_kpis, get_report_event",
+        "expected_behavior": "Identifies the company, report period and available publication date. Compares revenue, profit and suitable margins using comparable units and bases, with source links. Uses the report event when authenticated, or public quarterly data with the unavailable comparison identified. Separates issuer estimates, a model forecast and a prior-year reference; never invents consensus or labels profit as attributable to owners without confirming the basis. Does not require the user to agree a trading strategy to read the report.",
+    },
+    {
+        "description": "Personal GPW watchlist review since a specified day.",
+        "prompt": "What important GPW news did I miss on my watchlist since Friday? Also show the next known earnings dates for my watched stocks.",
+        "tools_triggered": "get_portfolio_context, get_espi_stream, get_earnings_calendar",
+        "expected_behavior": "Uses the user's watchlist and the requested time window, with material news and known upcoming reporting dates limited to watched GPW companies. Includes dated sources, states coverage and any truncation. If account consent is unavailable or refused, asks for a named list to review with available public data, without substituting a market-wide scan or claiming the watchlist is empty.",
+    },
+    {
+        "description": "Public company profile and main open questions.",
+        "prompt": "Without signing in, analyse Dino Polska: its business, earnings, financial condition, available valuation context and what to check in its next report.",
+        "tools_triggered": "search_gpw_companies, get_quarterly_kpis, get_public_earnings_calendar",
+        "expected_behavior": "Identifies DINOPL and uses public data to present a sourced profile, comparable financial metrics and open questions. Uses issuer descriptions for the business model where accessible. Labels unavailable valuation, cash-flow or other metrics, and distinguishes known report dates from missing ones. Does not invent a valuation or prompt for credentials.",
+    },
+    {
+        "description": "Dividend screening with verification of candidate companies.",
+        "prompt": "Find three GPW companies to research for dividends. Verify their dividend history, known upcoming dates and profit coverage where the data permits.",
+        "tools_triggered": "get_stock_rankings, get_public_dividends, get_quarterly_kpis",
+        "expected_behavior": "Uses the dividend ranking with account access to select a short list and verify the actual returned history and comparable financial figures. Reports the covered subset, distinguishes resolutions from confirmed payments and uses a consistent profit basis for coverage. If access to screening is unavailable, offers verification for a user-specified list using public data, without claiming a market-wide result.",
     },
     {
         "description": "Upcoming earnings calendar for the Warsaw Stock Exchange.",
         "prompt": "Which GPW companies publish their reports in the next 30 days?",
         "tools_triggered": "get_public_earnings_calendar",
         "expected_behavior": "Lists companies with scheduled report dates in the next 30 days, with dates, and says the list contains only known scheduled reports.",
-    },
-    {
-        "description": "Dividend history of a company.",
-        "prompt": "Show me KGHM's dividend history.",
-        "tools_triggered": "get_public_dividends",
-        "expected_behavior": "Lists KGHM dividends from issuer announcements (amount per share and dates where available) and states the coverage of the data.",
-    },
-    {
-        "description": "Comparing margins of two companies.",
-        "prompt": "Compare the operating and net margins of Dino Polska and Allegro in their latest quarter.",
-        "tools_triggered": "get_financial_ratios",
-        "expected_behavior": "Returns operating and net margins for DINOPL and ALLEGRO side by side for their latest reported quarter, and marks any margin that is missing instead of showing zero.",
-    },
-    {
-        "description": "Share price trend over a period.",
-        "prompt": "How has LPP's share price changed over the last 3 months?",
-        "tools_triggered": "get_public_price_history",
-        "expected_behavior": "Summarises LPP's daily closing prices over roughly the last 90 days: start and end price, percentage change, high and low.",
     },
 ]
 
@@ -116,7 +116,7 @@ def plugin_json(demo_url) -> dict:
         "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
         "name": "agent-rynku",
         "version": VERSION,
-        "description": "GPW data and investing skills, including session and fundamental scanners. Optional query_companion forwards the request and account context to OpenAI GPT or Anthropic Claude, which writes a separate AI answer.",
+        "description": "GPW data, watchlist reviews, earnings and company analysis, and dividend, session and fundamental scanners. Optional query_companion forwards the request and account context to OpenAI GPT or Anthropic Claude, which writes a separate AI answer.",
         "author": {"name": "Agent Rynku", "email": "kontakt@agentrynku.pl", "url": "https://agentrynku.pl"},
         "homepage": "https://agentrynku.pl/mcp",
         "repository": "https://github.com/agentrynku/skills",
@@ -131,10 +131,10 @@ def plugin_json(demo_url) -> dict:
                     "developerName": "Agent Rynku",
                     "category": "Finance",
                     "capabilities": [
-                        "Quarterly results and margins of GPW companies",
-                        "Margins and equity-to-assets ratio from issuer reports",
-                        "Dividend history from issuer announcements",
-                        "Earnings calendar for the Warsaw Stock Exchange",
+                        "Quarterly results, margins and analysis of published company reports",
+                        "Company profile, financial ratios and available valuation data",
+                        "Dividend history, issuer resolutions and dividend screening",
+                        "Watchlist reviews and the earnings calendar for the Warsaw Stock Exchange",
                         "Daily share price history",
                     ],
                     "websiteURL": "https://agentrynku.pl/mcp",
@@ -153,7 +153,7 @@ def plugin_json(demo_url) -> dict:
                 },
                 "review": review,
                 "publication": {
-                    "release_notes": "Discloses that the optional Agent Rynku companion sends the request and selected account context to OpenAI or Anthropic for a separately generated AI answer. The data and screening tools remain available directly.",
+                    "release_notes": "Adds four skills for watchlist reviews, analysis of published earnings, company analysis and dividend screening. The four previous skills and the optional companion provider disclosure remain in the plugin.",
                     "translations": {
                         "pl-PL": {"subtitle": "Dane o spółkach z GPW", "description": LONG_DESCRIPTION_PL}
                     },

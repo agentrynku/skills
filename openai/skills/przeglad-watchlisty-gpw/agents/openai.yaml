@@ -1,0 +1,12 @@
+interface:
+  display_name: "Przegląd watchlisty GPW"
+  short_description: "Ważne zdarzenia w Twoich spółkach"
+  default_prompt: "Użyj $przeglad-watchlisty-gpw. Co ważnego na mojej watchliście GPW w ostatnim tygodniu? Kiedy najbliższe raporty?"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "agentrynku"
+      description: "Watchlista, komunikaty i kalendarz Agenta Rynku"
+      transport: "streamable_http"
+      url: "https://agentrynku.pl/api/mcp"

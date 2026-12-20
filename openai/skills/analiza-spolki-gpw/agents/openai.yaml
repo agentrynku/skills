@@ -1,0 +1,11 @@
+interface:
+  display_name: "Analiza spółki GPW"
+  short_description: "Biznes, wyniki, wycena i ryzyka jednej spółki"
+  default_prompt: "Użyj $analiza-spolki-gpw. Prześwietl Dino Polska. Pokaż model biznesowy, wyniki, dostępne dane o wycenie, ryzyka i co sprawdzić w kolejnym raporcie. Podaj źródła."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "agentrynku"
+      description: "Raporty, kursy i komunikaty spółek GPW"
+      transport: "streamable_http"
+      url: "https://agentrynku.pl/api/mcp"

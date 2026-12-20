@@ -12,9 +12,13 @@ MCP server. Works with Claude Code and any agent that reads `SKILL.md` files.
 | Skill | What it does |
 | --- | --- |
 | [`agent-rynku-mcp`](plugins/agent-rynku/skills/agent-rynku-mcp/SKILL.md) | Teaches your agent to use the Agent Rynku MCP server: which tools work without an account, which need the user's account and scopes, limits, how to read the answers and how to handle a limit error. Example flows: today's news about a company, portfolio review after quarterly results, earnings calendar, comparing ratios. |
-| [`gpw-investing-agent`](plugins/agent-rynku/skills/gpw-investing-agent/SKILL.md) | An AI agent for stock investing on GPW, step by step: a strategy card before any analysis, the analyst role (you place every order yourself), a testable investment thesis, an earnings review after a report, an order ladder (tranche plan) and thesis monitoring. Includes a [strategy card template](plugins/agent-rynku/skills/gpw-investing-agent/templates/strategy-card.md). |
+| [`gpw-investing-agent`](plugins/agent-rynku/skills/gpw-investing-agent/SKILL.md) | An AI agent for stock investing on GPW, step by step: a strategy card for the investing plan, the analyst role (you place every order yourself), a testable investment thesis, a thesis review after a report, an order ladder (tranche plan) and thesis monitoring. Includes a [strategy card template](plugins/agent-rynku/skills/gpw-investing-agent/templates/strategy-card.md). |
 | [`skaner-sesji-gpw`](plugins/agent-rynku/skills/skaner-sesji-gpw/SKILL.md) (beta) | Checks selected price moves and issuer filings. Try “Show strong GPW moves this session and check for relevant ESPI filings.” Sign in to use the scanner. Intraday quotes are delayed by approximately 15 minutes, and results cover selected companies. |
-| [`skaner-fundamentalny-gpw`](plugins/agent-rynku/skills/skaner-fundamentalny-gpw/SKILL.md) | Screens for revenue growth and verifies margins in issuer reports. Try “Find two GPW companies with strong year-on-year revenue growth and check whether their operating margins improved.” Sign in for screening. Some forecasts depend on account entitlements. |
+| [`skaner-fundamentalny-gpw`](plugins/agent-rynku/skills/skaner-fundamentalny-gpw/SKILL.md) | Screens for revenue and EBITDA growth, market capitalisation and signs of improvement after a loss. Verifies margins and available valuation metrics on a shortlist. Try “Find GPW companies with revenue up at least 15% and EBITDA up 20% year on year, below PLN 500 million market cap.” Sign in for screening. Some forecasts depend on account entitlements. |
+| [`przeglad-watchlisty-gpw`](plugins/agent-rynku/skills/przeglad-watchlisty-gpw/SKILL.md) | Daily or weekly review of your watched or held GPW companies: material filings, upcoming reports and selected price moves. Try “What important news did I miss on my watchlist since Friday?” Sign in to read your own list. |
+| [`analiza-wynikow-gpw`](plugins/agent-rynku/skills/analiza-wynikow-gpw/SKILL.md) | Reviews published results, comparable financial metrics and, where supported, earlier expectations and price moves around the report. Try “Review XTB's latest earnings. What improved and what deteriorated?” |
+| [`analiza-spolki-gpw`](plugins/agent-rynku/skills/analiza-spolki-gpw/SKILL.md) | A profile of a named GPW company, including its business, results, available valuation data and risks. Try “Analyse Dino Polska and tell me what to check in its next report.” Public data is available without an account. |
+| [`skaner-dywidendowy-gpw`](plugins/agent-rynku/skills/skaner-dywidendowy-gpw/SKILL.md) | Screens dividend candidates and checks dividend history, resolutions, dates and profit coverage where available. Try “Find three GPW companies for dividend research.” Sign in for screening; named companies can be checked with public data. |
 
 The data is for information. Investment decisions belong to the user. The skills are
 educational and are not investment advice.
@@ -54,15 +58,23 @@ serwer MCP [Agenta Rynku](https://agentrynku.pl/mcp?utm_source=github&utm_medium
   bez konta, które wymagają konta i zgody na zakres, jakie są limity, jak czytać odpowiedzi (brak danych to
   nie zero) i co zrobić, gdy limit się wyczerpie.
 - **`gpw-investing-agent`** to agent AI na giełdzie krok po kroku: karta strategii przed
-  analizą, agent jako analityk (zlecenia składasz sam), sprawdzalna teza inwestycyjna, przegląd spółki po
+  analizą planu inwestowania, agent jako analityk (zlecenia składasz sam), sprawdzalna teza inwestycyjna, przegląd tezy po
   raporcie, drabinka zleceń i kontrola tezy. Na podstawie wpisu
   [Jak używać agenta AI na giełdzie](https://agentrynku.pl/blog/jak-uzywac-agenta-ai-na-gieldzie?utm_source=github&utm_medium=skill&utm_campaign=skills&utm_content=readme).
 - **[`skaner-sesji-gpw`](plugins/agent-rynku/skills/skaner-sesji-gpw/SKILL.md)** (beta).
   „Pokaż mocne ruchy tej sesji i sprawdź, czy spółki opublikowały istotne ESPI”.
   Wymaga zalogowania. Notowania są opóźnione o około 15 minut, a wynik obejmuje wybrane spółki.
 - **[`skaner-fundamentalny-gpw`](plugins/agent-rynku/skills/skaner-fundamentalny-gpw/SKILL.md)**.
-  „Znajdź dwie spółki z dużym wzrostem sprzedaży r/r i sprawdź, czy poprawiła się marża operacyjna”.
-  Przesiew wymaga zalogowania. Dostęp do części prognoz zależy od uprawnień konta.
+  „Znajdź spółki z przychodami +15% r/r, EBITDA +20% r/r i kapitalizacją do 500 mln zł”.
+  Przesiew po tych kryteriach, poprawa po stracie oraz weryfikacja marż i dostępnych miar wyceny wybranych spółek. Przesiew wymaga zalogowania, a dostęp do części prognoz zależy od uprawnień konta.
+- **[`przeglad-watchlisty-gpw`](plugins/agent-rynku/skills/przeglad-watchlisty-gpw/SKILL.md)**.
+  „Co ważnego wydarzyło się na mojej watchliście od piątku?” Odprawa dzienna lub tygodniowa, obejmująca komunikaty, przyszłe raporty i wybrane ruchy kursów. Odczyt własnej listy wymaga zalogowania.
+- **[`analiza-wynikow-gpw`](plugins/agent-rynku/skills/analiza-wynikow-gpw/SKILL.md)**.
+  „Przeanalizuj najnowsze wyniki XTB. Co się poprawiło, a co pogorszyło?” Porównuje wyniki oraz, gdy dane na to pozwalają, wcześniejsze oczekiwania i zachowanie kursu wokół publikacji.
+- **[`analiza-spolki-gpw`](plugins/agent-rynku/skills/analiza-spolki-gpw/SKILL.md)**.
+  „Prześwietl Dino Polska i powiedz, co sprawdzić w kolejnym raporcie”. Profil biznesu, wyniki, dostępne dane o wycenie i ryzyka. Dane publiczne są dostępne bez konta.
+- **[`skaner-dywidendowy-gpw`](plugins/agent-rynku/skills/skaner-dywidendowy-gpw/SKILL.md)**.
+  „Znajdź trzy spółki GPW do analizy dywidendowej”. Wybór kandydatów i weryfikacja historii dywidend, uchwał, terminów oraz pokrycia zyskiem, jeśli są dostępne dane. Przesiew wymaga zalogowania; wskazane spółki można sprawdzić publicznie.
 
 Instalacja w Claude Code:
 
