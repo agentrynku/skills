@@ -6,8 +6,7 @@ Uruchomienie z korzenia repozytorium:
 
 Skille bierze z plugins/agent-rynku/skills (to samo źródło co plugin dla Claude).
 Metadane interfejsu OpenAI pobiera z openai/skills.
-Sekcję "## Connecting" w skillu MCP zastępuje opisem połączenia przez plugin,
-bo w ChatGPT i Codex serwer podłącza sam plugin (OAuth).
+W skillu MCP pomija ceny pakietów i instrukcje zakupowe dla OpenAI.
 """
 import argparse
 import json
@@ -20,18 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "plugins" / "agent-rynku" / "skills"
 OPENAI_SKILLS = ROOT / "openai" / "skills"
 ICON = ROOT / "plugins" / "agent-rynku" / ".claude-plugin" / "icon.png"
-VERSION = "1.3.5"
-
-CONNECTING_OPENAI = """## Connecting
-
-This plugin connects the server for you. Public GPW data works without signing in.
-For tools requiring account access (portfolio, watchlist, alerts, theses, market scans)
-the user signs in with their Agent Rynku account and grants the required scope when
-the client asks; never ask them to paste a key or password into
-the chat. Setup for other clients: https://agentrynku.pl/mcp
-(English: https://agentrynku.pl/en/mcp).
-
-"""
+VERSION = "1.3.6"
 
 PREPAID_OPENAI = """- If access is unavailable, explain the account entitlement required by the server.
   Accounts with an existing active prepaid balance may have PRO access to MCP data
@@ -161,7 +149,7 @@ def plugin_json(demo_url) -> dict:
                 },
                 "review": review,
                 "publication": {
-                    "release_notes": "Updates the MCP guide and both scanners for weighted MCP units, prepaid data access, scope consent, and limit handling. Explains price history versus current quotes, calendar filters, and source-backed comparisons of preliminary and final quarterly results.",
+                    "release_notes": "Simplifies the data and investing guides by removing redundant setup instructions and external addresses. Keeps the weighted MCP cost model, scope and limit handling, sources, and the four investing and screening workflows.",
                     "translations": {
                         "pl-PL": {"subtitle": "Dane o spółkach z GPW", "description": LONG_DESCRIPTION_PL}
                     },
@@ -217,9 +205,7 @@ def main() -> None:
     shutil.copytree(OPENAI_SKILLS, stage / "skills", dirs_exist_ok=True)
 
     skill_mcp = stage / "skills" / "agent-rynku-mcp" / "SKILL.md"
-    tekst = skill_mcp.read_text()
-    nowy, n = re.subn(r"## Connecting\n.*?(?=### The API key)", CONNECTING_OPENAI, tekst, flags=re.S)
-    assert n == 1, "nie znaleziono sekcji Connecting w skillu MCP"
+    nowy = skill_mcp.read_text()
     # Preserve the shared cost model and limit recovery steps; omit plan prices
     # and purchase instructions from the OpenAI distribution.
     substitutions = [
@@ -236,9 +222,8 @@ def main() -> None:
             r"Pula miesięczna\ndanych to .*?w sekcji Limits and fair use\.",
             "Szeroki skan kosztuje 10 jednostek MCP.\nZasady taryfy i postępowania przy błędach są w sekcji Limits and fair use.",
         ),
-        (r"Current limits: https://agentrynku.pl/cennik\.", "Service information: https://agentrynku.pl/mcp."),
         (
-            r"Show the user the message, remaining units, reset time\n  and access or top-up link when supplied\.",
+            r"Explain the refusal, remaining units, reset time\n  and the conditions for resuming when supplied\. If needed, direct the user to their\n  Agent Rynku account settings\.",
             "Summarize the refusal in neutral language, including the reason, remaining units,\n  reset time and conditions for resuming when supplied. Omit prices, plan promotions\n  and payment or upgrade links from server messages. For service information use\n  https://agentrynku.pl/mcp.",
         ),
     ]

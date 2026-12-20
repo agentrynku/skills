@@ -1,27 +1,25 @@
 ---
 name: agent-rynku-mcp
-description: Use the Agent Rynku MCP server (agentrynku.pl) for Warsaw Stock Exchange (GPW, Giełda Papierów Wartościowych) data. Use when the user asks about Polish listed companies, GPW quotes or price history, ESPI/EBI announcements, quarterly results and margins, dividends, the earnings calendar, or their own Agent Rynku portfolio, watchlist and alerts.
+description: Use the Agent Rynku MCP server for Warsaw Stock Exchange (GPW, Giełda Papierów Wartościowych) data. Use when the user asks about Polish listed companies, GPW quotes or price history, ESPI/EBI announcements, quarterly results and margins, dividends, the earnings calendar, or their own Agent Rynku portfolio, watchlist and alerts.
 ---
 
 # Agent Rynku MCP: GPW data for your agent
 
 ## Po polsku w skrócie
 
-Agent Rynku (https://agentrynku.pl) udostępnia dane o spółkach z GPW przez serwer MCP
-pod adresem `https://agentrynku.pl/api/mcp` (Streamable HTTP). Sześć narzędzi z danymi
-publicznymi działa bez konta i bez klucza. Portfel, obserwowane, alerty, komunikaty ESPI,
+Agent Rynku udostępnia dane o spółkach z GPW przez MCP. Sześć narzędzi z danymi
+publicznymi działa bez konta. Portfel, obserwowane, alerty, komunikaty ESPI,
 analizy i notowania bieżące wymagają konta użytkownika: do odczytu wystarczy logowanie
 kontem Agenta Rynku, a zapis (np. obserwowane, tezy) wymaga zgody OAuth na odpowiedni zakres zapisu
-lub klucza API z tym zakresem (instrukcja: https://agentrynku.pl/mcp). Serwer ma pomagać w codziennym
+lub klucza API z tym zakresem. Serwer ma pomagać w codziennym
 inwestowaniu, nie służy do hurtowego pobierania danych. Dane służą informacji, decyzje
 inwestycyjne należą do użytkownika. Brak danych nie oznacza zera. Pula miesięczna
 danych to 100 jednostek MCP w FREE i 10 000 w płatnym PRO, a szeroki skan kosztuje 10 jednostek.
-Użytkownik może doładować portfel prepaid w https://agentrynku.pl/usage. Szczegóły
+Użytkownik zarządza portfelem prepaid na swoim koncie Agenta Rynku. Szczegóły
 taryfy, odnowienia i postępowania przy błędach są w sekcji Limits and fair use.
 
 ## What the server is
 
-- Endpoint: `https://agentrynku.pl/api/mcp`, transport Streamable HTTP.
 - Coverage: equities listed on the Warsaw Stock Exchange (GPW) only. Only unambiguously
   identified GPW instruments are returned. Other markets are out of scope.
 - Sources: issuer reports and GPW regulatory announcements (ESPI), plus evaluated Polish
@@ -32,26 +30,21 @@ taryfy, odnowienia i postępowania przy błędach są w sekcji Limits and fair u
 
 ## Connecting
 
-This plugin declares the server (`https://agentrynku.pl/api/mcp`), so the
-tools are available once the plugin is installed. Public data needs no account.
-For personal tools (portfolio, watchlist, alerts, theses) the user signs in with
-their Agent Rynku account when the client asks (OAuth). Never ask the user to
-paste a password or key into the chat. Setup for other clients:
-https://agentrynku.pl/mcp (English: https://agentrynku.pl/en/mcp).
+Use the Agent Rynku MCP tools provided by the plugin. Public data needs no account.
+For tools requiring account access (portfolio, watchlist, alerts, theses, market scans),
+the user signs in and grants the required scope through the client's OAuth consent flow.
 
-### The API key
+### Access and scopes
 
-Signing in with the account (OAuth) normally gives read access (`read:*` scopes).
-Write tools (e.g. `modify_watchlist`, `set_thesis`) require the appropriate additional
-`write:*` scope through OAuth consent or an API key. Confirm the specific intended
-account change with the user before invoking a write tool.
-Only the human user can create an API key:
-they sign in at https://agentrynku.pl, open the key settings linked from
-https://agentrynku.pl/mcp, choose the key's scopes and copy it. Keys start with `sk-syg-`.
+OAuth normally grants read access (`read:*` scopes). Write tools such as
+`modify_watchlist` and `set_thesis` require the corresponding additional scope through
+OAuth consent or an API key. Confirm the specific intended account change with the
+user before invoking a write tool. The user manages any API keys in their own account.
 Read scopes (`read:*`) open portfolio, alerts, forecasts, analyses and market drivers;
 write scopes (`write:portfolio`, `write:watchlist`, `write:profile`, `write:alerts`) are
 separate, so a key without them changes nothing on the account. Never ask the user to
-paste a key into chat logs or commit it to a file. `tools/list` may advertise tools
+share a password or key in the conversation or store credentials in notes or files.
+The client handles authorization. `tools/list` may advertise tools
 that require OAuth, including writes, even before sign-in or scope consent. Only the
 six public tools below may be executed anonymously. Authentication and the required
 scope are checked when the tool executes. Catalogue visibility alone does not grant
@@ -80,8 +73,8 @@ account access use `get_price_series`, and for hourly intraday candles use
 
 ## Tools that need account access
 
-A selection of the most useful ones, with the scope each needs. The full catalogue with
-access levels is at https://agentrynku.pl/docs/katalog.
+A selection of tools and their required scopes. For other tasks, consult the connected
+tool catalogue and input schemas.
 
 | Tool | Scope | Use it for |
 | --- | --- | --- |
@@ -111,14 +104,13 @@ access levels is at https://agentrynku.pl/docs/katalog.
 | `query_companion` | `chat:companion` | Ask the Agent Rynku companion in Polish; uses one AI message and one unit from the plan's MCP allowance. |
 
 If a call fails because of a missing scope, tell the user which scope is required and
-follow the client's OAuth consent flow if offered, or point to the API key instructions
-at https://agentrynku.pl/mcp.
+follow the client's OAuth consent flow if offered. If an API key is required, the user
+manages it in their Agent Rynku account.
 
 ## Limits and fair use
 
-The MCP server exists to help your agent with everyday investing, not for bulk
-downloading of data. Ask for what the user's question needs: one company, a handful of
-quarters, the user's own list. Do not loop over the whole market.
+Use MCP for everyday investing and focused data requests. Ask for what the user's question
+needs: one company, a handful of quarters, or the user's own list. Do not loop over the whole market.
 
 - Public tools have a separate daily call limit: 200 per source address without a key,
   1000 per FREE account and 1500 per paid PRO account, reset at midnight Europe/Warsaw.
@@ -140,7 +132,7 @@ quarters, the user's own list. Do not loop over the whole market.
   `find_overheat_candidates` cost 10 with `scope: "universe"`. Their narrower scopes
   cost one unit. Make one suitable scan and verify a shortlist; avoid overlapping scans
   and repeated queries for the same data within a task.
-- MCP prepaid is available through https://agentrynku.pl/usage when enabled: 250 units
+- MCP prepaid is available on the user's Agent Rynku account when enabled: 250 units
   per PLN, minimum 9 PLN (2250 units), 20 PLN buys 5000 units. The balance does not
   expire. An active positive balance grants PRO access to MCP data tools only, within
   the user's existing scopes. On FREE, eligible calls use the prepaid wallet while it
@@ -151,8 +143,7 @@ quarters, the user's own list. Do not loop over the whole market.
   The user manages payments themselves.
 - History depth for external clients: ESPI announcements 30 days back, news 90 days,
   historical rankings 30 days. Older ranges are trimmed and the response says so.
-- Current limits: https://agentrynku.pl/cennik. The user sees their own usage at
-  https://agentrynku.pl/usage.
+- The user can check current limits and their own usage in Agent Rynku account settings.
 
 ### When a limit is hit
 
@@ -166,8 +157,9 @@ quarters, the user's own list. Do not loop over the whole market.
   `resetAt`, `resumeUrl` and `maxSymbols` in its data. Stop unchanged requests until
   the stated reset, user action or wallet review is resolved. If `maxSymbols` is present,
   a smaller valid request up to that size can be made when it still serves the task;
-  report the reduced coverage. Show the user the message, remaining units, reset time
-  and access or top-up link when supplied. If public data is still available, use it for
+  report the reduced coverage. Explain the refusal, remaining units, reset time
+  and the conditions for resuming when supplied. If needed, direct the user to their
+  Agent Rynku account settings. If public data is still available, use it for
   the part of the task it covers. Do not retry repeatedly or circumvent the limit.
 
 ## Reading the answers
@@ -231,9 +223,3 @@ comes back, say there is no known resolution in the data, not that there is no d
 With account access: use `rank_gpw_session_moves` for covered price movers or
 `sector_pulse_pl` for sector moves. Use `get_drivers` for commodities and FX if relevant.
 Report the data, timestamp and coverage; treat possible causes as hypotheses.
-
-## More
-
-- Documentation per public tool with real requests and responses: https://agentrynku.pl/docs
-- Machine-readable descriptor: https://agentrynku.pl/.well-known/ai-catalog.json
-- Agent-facing overview: https://agentrynku.pl/llms.txt

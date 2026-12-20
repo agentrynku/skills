@@ -79,9 +79,7 @@ every order at their broker personally.
 This plugin connects the Agent Rynku MCP server. Use its tools instead of
 asking the user to paste numbers into the chat. Public GPW data works without
 an account. Tools marked "Account" below need the user's own Agent Rynku account;
-what that means and how access works is in the `agent-rynku-mcp` skill in this
-plugin (`../agent-rynku-mcp/SKILL.md`). More about the service:
-https://agentrynku.pl/mcp?utm_source=github&utm_medium=skill&utm_campaign=skills&utm_content=gpw-investing-agent
+the `agent-rynku-mcp` skill explains account access, scopes and usage limits.
 
 | Question in the workflow | Tool | Access |
 |---|---|---|
@@ -192,24 +190,24 @@ Failure modes to report:
   example morning, midday, after the close), in the Europe/Warsaw time zone,
   skipping weekends and GPW holidays. Add a dedicated thesis review on report
   days. More frequent checks mostly add noise.
-- Scheduled runs depend on the client: a local loop or cron needs the computer
-  on. Tell the user to stop any loop they no longer need.
+- Scheduled checks depend on the client. A local schedule needs the computer
+  on. Tell the user to stop scheduled checks they no longer need.
 - Start with one company and one report. Show the agent a fact that contradicts
   the plan and check that it flags it instead of defending its earlier view.
 
 ## Report template
 
-```
-Company / ticker:        [GPW ticker]  Data as of: [timestamp of each source]
-Checked:                 [tools and periods]
-Changed since last time: [facts, with period and source]
-Thesis conditions:       [met / not met / not measurable yet, each]
-Invalidation:            [not triggered / TRIGGERED: what and why]
-Plan status:             [fills reported by the user, remaining budget]
-Needs your decision:     [yes: the exact question / no]
-Next review:             [date and trigger]
-Gaps:                    [missing data, missing scopes, fetch failures]
-```
+| Report field | What to include |
+| --- | --- |
+| Company and ticker | GPW ticker and timestamp of each source |
+| Checked | Tools and periods |
+| Changed since last time | Facts, with period and source |
+| Thesis conditions | For each, met, not met or not measurable yet |
+| Invalidation | Not triggered, or triggered with what happened and why |
+| Plan status | Fills reported by the user and remaining budget |
+| Needs your decision | Exact question if a decision is needed, otherwise no |
+| Next review | Date and trigger |
+| Gaps | Missing data, missing scopes or fetch failures |
 
 "No change in available data" is a complete report.
 
@@ -222,7 +220,7 @@ Ten skill ustawia agenta AI do pracy z inwestorem na GPW. Kolejność jest stał
    Luki agent oznacza „do ustalenia” i pyta, zamiast zgadywać.
 2. **Rola agenta**: analityk. Agent analizuje i proponuje, a każdą decyzję
    podejmuje i każde zlecenie u brokera składa sam inwestor.
-3. **Dane GPW** z MCP Agenta Rynku (`https://agentrynku.pl/api/mcp`); dane
+3. **Dane GPW** z MCP Agenta Rynku; dane
    publiczne działają bez klucza.
 4. **Teza sprawdzalna**, przegląd po raporcie i termin kolejnego przeglądu.
 5. **Drabinka zleceń**: plan kilku zleceń z limitem zamiast jednej ceny, z
@@ -230,9 +228,3 @@ Ten skill ustawia agenta AI do pracy z inwestorem na GPW. Kolejność jest stał
 
 Skill ma charakter edukacyjny i nie jest rekomendacją
 inwestycyjną; decyzje należą do inwestora.
-
-## Further reading
-
-Full guide (in Polish), "Jak używać agenta AI na giełdzie: strategia, dane i
-drabinka zleceń":
-https://agentrynku.pl/blog/jak-uzywac-agenta-ai-na-gieldzie?utm_source=github&utm_medium=skill&utm_campaign=skills&utm_content=gpw-investing-agent
