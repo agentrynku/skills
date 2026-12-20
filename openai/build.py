@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "plugins" / "agent-rynku" / "skills"
 OPENAI_SKILLS = ROOT / "openai" / "skills"
 ICON = ROOT / "plugins" / "agent-rynku" / ".claude-plugin" / "icon.png"
-VERSION = "1.3.6"
+VERSION = "1.3.7"
 
 PREPAID_OPENAI = """- If access is unavailable, explain the account entitlement required by the server.
   Accounts with an existing active prepaid balance may have PRO access to MCP data
@@ -37,6 +37,8 @@ The plugin includes a guide to using Agent Rynku data, a structured investing wo
 
 Public GPW data works without an account. Sign in to run the scanners or access your portfolio, watchlist, evaluated ESPI/EBI alerts and investment theses. Intraday quotes are delayed by approximately 15 minutes. Some forecasts depend on the account entitlement.
 
+The optional Agent Rynku companion tool sends your request and selected account context, which may include recent chat history and portfolio information, to another AI model that generates a separate answer. Depending on the service configuration, this is OpenAI GPT-6 Luna or Anthropic Claude Sonnet 5. Use this tool only when you want a separately generated answer. Market data can be retrieved through the dedicated data tools.
+
 Limitations: GPW equities only; other markets are out of scope. The plugin does not place orders, does not connect to a brokerage account and does not give investment advice. Every decision stays with the user."""
 
 LONG_DESCRIPTION_PL = """Agent Rynku wnosi do rozmowy dane o spółkach z GPW: wyszukiwanie spółek, wyniki kwartalne i marże, wskaźniki finansowe, dywidendy, kalendarz wyników i dzienne notowania.
@@ -46,6 +48,8 @@ Sprawdzisz ostatni kwartał spółki, porównasz marże dwóch spółek handlowy
 Plugin zawiera przewodnik po danych Agenta Rynku, proces inwestowania na GPW, skaner sesji (beta) z wybranymi ruchami i komunikatami emitentów oraz skaner fundamentalny do sprawdzania wzrostu przychodów i marż.
 
 Dane publiczne działają bez konta. Logowanie daje dostęp do skanerów, portfela, listy obserwowanych, ocenionych alertów ESPI/EBI i tez inwestycyjnych. Notowania śróddzienne są opóźnione o około 15 minut. Dostęp do części prognoz zależy od uprawnień konta.
+
+Opcjonalne narzędzie asystenta Agenta Rynku przekazuje Twoje pytanie i wybrane dane z konta, które mogą obejmować niedawną historię rozmowy oraz informacje o portfelu, do innego modelu AI, który przygotowuje osobną odpowiedź. W zależności od konfiguracji usługi jest to GPT-6 Luna firmy OpenAI lub Claude Sonnet 5 firmy Anthropic. Korzystaj z tego narzędzia, gdy chcesz otrzymać osobną odpowiedź AI. Dane rynkowe można pobrać z przeznaczonych do tego narzędzi.
 
 Ograniczenia: tylko akcje z GPW. Plugin nie składa zleceń, nie łączy się z rachunkiem maklerskim i nie udziela rekomendacji. Każda decyzja należy do użytkownika."""
 
@@ -112,7 +116,7 @@ def plugin_json(demo_url) -> dict:
         "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
         "name": "agent-rynku",
         "version": VERSION,
-        "description": "Warsaw Stock Exchange (GPW) data and investing skills: quarterly results, ratios, dividends, earnings calendar and prices for Polish listed companies.",
+        "description": "GPW data and investing skills, including session and fundamental scanners. Optional query_companion forwards the request and account context to OpenAI GPT or Anthropic Claude, which writes a separate AI answer.",
         "author": {"name": "Agent Rynku", "email": "kontakt@agentrynku.pl", "url": "https://agentrynku.pl"},
         "homepage": "https://agentrynku.pl/mcp",
         "repository": "https://github.com/agentrynku/skills",
@@ -149,7 +153,7 @@ def plugin_json(demo_url) -> dict:
                 },
                 "review": review,
                 "publication": {
-                    "release_notes": "Simplifies the data and investing guides by removing redundant setup instructions and external addresses. Keeps the weighted MCP cost model, scope and limit handling, sources, and the four investing and screening workflows.",
+                    "release_notes": "Discloses that the optional Agent Rynku companion sends the request and selected account context to OpenAI or Anthropic for a separately generated AI answer. The data and screening tools remain available directly.",
                     "translations": {
                         "pl-PL": {"subtitle": "Dane o spółkach z GPW", "description": LONG_DESCRIPTION_PL}
                     },

@@ -9,8 +9,8 @@
     {
       "name": "agent-rynku",
       "source": "./plugins/agent-rynku",
-      "version": "1.3.6",
-      "description": "Agent Rynku MCP guide, investing workflow, session scanner (beta), and fundamental scanner for Warsaw Stock Exchange companies"
+      "version": "1.3.7",
+      "description": "GPW data and investing skills, including session and fundamental scanners. Optional query_companion forwards the request and account context to OpenAI GPT or Anthropic Claude, which writes a separate AI answer."
     }
   ]
 }

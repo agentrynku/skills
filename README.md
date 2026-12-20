@@ -35,6 +35,9 @@ https://agentrynku.pl/usage.
 Instructions for Claude, ChatGPT, Cursor and other clients:
 https://agentrynku.pl/mcp?utm_source=github&utm_medium=skill&utm_campaign=skills&utm_content=readme
 
+
+The optional Agent Rynku companion tool sends your request and selected account context, which may include recent chat history and portfolio information, to another AI model that generates a separate answer. Depending on the service configuration, this is OpenAI GPT-6 Luna or Anthropic Claude Sonnet 5. Use this tool only when you want a separately generated answer. Market data can be retrieved through the dedicated data tools.
+
 ## Use the skills in other agents
 
 Each skill is a plain Markdown file. Copy its folder into your agent's skills directory if
@@ -76,6 +79,8 @@ informacji, a decyzje inwestycyjne należą do użytkownika. Aktualne limity:
 https://agentrynku.pl/cennik. Pula miesięczna danych to 100 jednostek MCP w FREE i 10 000
 w płatnym PRO. Okres próbny PRO ma dzienną pulę jednostek. Szeroki skan kosztuje 10 jednostek. Dane publiczne mają oddzielny limit dzienny.
 Zużycie i doładowania prepaid: https://agentrynku.pl/usage.
+
+Opcjonalne narzędzie asystenta Agenta Rynku przekazuje Twoje pytanie i wybrane dane z konta, które mogą obejmować niedawną historię rozmowy oraz informacje o portfelu, do innego modelu AI, który przygotowuje osobną odpowiedź. W zależności od konfiguracji usługi jest to GPT-6 Luna firmy OpenAI lub Claude Sonnet 5 firmy Anthropic. Korzystaj z tego narzędzia, gdy chcesz otrzymać osobną odpowiedź AI. Dane rynkowe można pobrać z przeznaczonych do tego narzędzi.
 
 ## License
 

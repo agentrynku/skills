@@ -4,4 +4,8 @@ Agent Rynku provides four skills for working with Warsaw Stock Exchange companie
 
 Company search, quarterly results, ratios, dividends, the earnings calendar and daily price history are available without an account. For market scans or personal account data, the user authenticates with Agent Rynku and grants the appropriate scope. Changes to account records, such as a watchlist or investment thesis, require write access and confirmation of the intended change. The plugin runs no local commands or scripts and requires no local dependency installation.
 
+The optional Agent Rynku companion tool sends your request and selected account context, which may include recent chat history and portfolio information, to another AI model that generates a separate answer. Depending on the service configuration, this is OpenAI GPT-6 Luna or Anthropic Claude Sonnet 5. Use this tool only when you want a separately generated answer. Market data can be retrieved through the dedicated data tools.
+
+Opcjonalne narzędzie asystenta Agenta Rynku przekazuje Twoje pytanie i wybrane dane z konta, które mogą obejmować niedawną historię rozmowy oraz informacje o portfelu, do innego modelu AI, który przygotowuje osobną odpowiedź. W zależności od konfiguracji usługi jest to GPT-6 Luna firmy OpenAI lub Claude Sonnet 5 firmy Anthropic. Korzystaj z tego narzędzia, gdy chcesz otrzymać osobną odpowiedź AI. Dane rynkowe można pobrać z przeznaczonych do tego narzędzi.
+
 Intraday quotes are delayed by approximately 15 minutes. Data coverage is limited. The plugin cannot connect to a brokerage account or place orders. The user makes each investment decision.
