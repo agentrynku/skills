@@ -183,8 +183,9 @@ needs: one company, a handful of quarters, or the user's own list. Do not loop o
 - If amounts or growth rates suggest a scale error (for example a thousandfold jump),
   verify the issuer's original table, reporting unit, scope and comparative period.
   Agreement between MCP tools may come from the same source, and an open quality gate
-  does not establish correctness. If the document itself is inconsistent, use an
-  independent matching issuer report or a comparable EPS, profit and share count.
+  does not establish correctness. If the document does not resolve the suspicion,
+  use an independent matching issuer report or documented comparable EPS,
+  attributable profit and the relevant weighted-average share count.
   Until the discrepancy is resolved, omit affected figures and derived ratios from
   calculations and explain the unresolved difference and source.
 - When a periodic report replaced issuer estimates, `get_quarterly_kpis` may include
