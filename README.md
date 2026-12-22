@@ -33,7 +33,7 @@ educational and are not investment advice.
 The plugin connects the Agent Rynku MCP server (`https://agentrynku.pl/api/mcp`) for
 you. Public GPW data works without an account. For scanners, portfolio, alerts, theses and other
 personal tools, sign in with your Agent Rynku account when Claude asks.
-Data tools use monthly MCP units (FREE 100, paid PRO 10,000); the PRO trial uses a daily allowance. Broad scans cost 10 units.
+Data tools use MCP units: FREE has 30 per day, up to 300 per month, paid PRO has 10,000 per month, and the PRO trial has 300 per day. `get_mcp_usage` shows what is left and costs nothing. Broad scans cost 10 units.
 Public calls have a separate daily limit. See usage and prepaid data access at
 https://agentrynku.pl/usage.
 Instructions for Claude, ChatGPT, Cursor and other clients:
@@ -88,8 +88,8 @@ skanerów, portfela, alertów i tez logujesz się kontem Agenta Rynku, gdy Claud
 Instrukcja dla innych klientów: https://agentrynku.pl/mcp. Serwer ma pomagać
 w codziennym inwestowaniu, nie służy do hurtowego pobierania danych. Dane służą
 informacji, a decyzje inwestycyjne należą do użytkownika. Aktualne limity:
-https://agentrynku.pl/cennik. Pula miesięczna danych to 100 jednostek MCP w FREE i 10 000
-w płatnym PRO. Okres próbny PRO ma dzienną pulę jednostek. Szeroki skan kosztuje 10 jednostek. Dane publiczne mają oddzielny limit dzienny.
+https://agentrynku.pl/cennik. Dane konta zużywają jednostki MCP: FREE ma 30 dziennie, do 300
+miesięcznie, płatne PRO 10 000 miesięcznie, a okres próbny PRO 300 dziennie. Ile zostało, pokazuje bezpłatnie `get_mcp_usage`. Szeroki skan kosztuje 10 jednostek. Dane publiczne mają oddzielny limit dzienny.
 Zużycie i doładowania prepaid: https://agentrynku.pl/usage.
 
 Opcjonalne narzędzie asystenta Agenta Rynku przekazuje Twoje pytanie i wybrane dane z konta, które mogą obejmować niedawną historię rozmowy oraz informacje o portfelu, do innego modelu AI, który przygotowuje osobną odpowiedź. W zależności od konfiguracji usługi jest to GPT-6 Luna firmy OpenAI lub Claude Sonnet 5 firmy Anthropic. Korzystaj z tego narzędzia, gdy chcesz otrzymać osobną odpowiedź AI. Dane rynkowe można pobrać z przeznaczonych do tego narzędzi.

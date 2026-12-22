@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "plugins" / "agent-rynku" / "skills"
 OPENAI_SKILLS = ROOT / "openai" / "skills"
 ICON = ROOT / "plugins" / "agent-rynku" / ".claude-plugin" / "icon.png"
-VERSION = "1.4.0"
+VERSION = "1.4.2"
 
 PREPAID_OPENAI = """- If access is unavailable, explain the account entitlement required by the server.
   Accounts with an existing active prepaid balance may have PRO access to MCP data
@@ -218,12 +218,12 @@ def main() -> None:
             "- Public tools have a separate daily call limit, reset at midnight Europe/Warsaw.\n  ",
         ),
         (
-            r"- Authenticated data tools use 100 MCP units.*?(?=A standard tool)",
+            r"- Authenticated data tools use MCP units: .*?(?=A standard tool)",
             "- Authenticated data tools use an account allowance. ",
         ),
         (r"- MCP prepaid is available.*?(?=- History depth)", PREPAID_OPENAI),
         (
-            r"Pula miesięczna\ndanych to .*?w sekcji Limits and fair use\.",
+            r"Dane konta\nzużywają jednostki MCP: .*?w sekcji Limits and fair use\.",
             "Szeroki skan kosztuje 10 jednostek MCP.\nZasady taryfy i postępowania przy błędach są w sekcji Limits and fair use.",
         ),
         (
